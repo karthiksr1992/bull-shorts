@@ -17,11 +17,11 @@ const pair = (shot: keyof typeof R, prop = 'card', size: Size = 'MS', az = 0) =>
 export const TAKES: Take[] = [
   {name: 'hook', why: 'he walks away; push in on "12 days"', keys: [
     K(R.hook, ['woz', 'jobs', 'wayne'], 'FS', 0, 6, 40, {push: 1.06}),
-    K(T('hook', '12'), 'wayne', 'FS', 4, 3, 36, {move: 'pan', lead: 0.4, dur: 0.8, push: 1.04})]},
-  {name: 'name', keys: [K(R.name, 'wayne', 'FS', -10, 4, 38, {push: 1.06})]},
+    K(T('hook', '12'), ['wayne', 'pos:1.5,0.75,7.5,0.65'], 'FS', 4, 3, 36, {move: 'pan', lead: 0.4, dur: 0.8, push: 1.02})]},
+  {name: 'name', keys: [K(R.name, ['wayne', 'pos:0.4,0.8,7.5,0.75'], 'FS', -10, 4, 38, {push: 1.03})]},
   {name: 'jobs', keys: [
     K(R.jobs, ['jobs', 'wayne'], 'MS', 8, 4, 40, {push: 1.04}),
-    K(T('jobs', 'Steve'), 'arms:jobs', 'MS', -12, 3, 38, {move: 'arc', lead: 0.3, dur: 0.8, push: 1.07})]},
+    K(T('jobs', 'Steve'), ['jobs', 'pos:-0.55,0.8,7.5,0.8'], 'FS', -12, 3, 38, {move: 'arc', lead: 0.3, dur: 0.8, push: 1.02})]},
   {name: 'year', keys: [K(R.year, ['woz', 'jobs', 'wayne'], 'FS', 0, 8, 42, {push: 1.12})]},
   pair('contract', 'card', 'MS', -6), pair('logo', 'card', 'MS', 6), pair('share'),
   {name: 'catch', keys: [K(R.catch, ['woz', 'jobs', 'wayne', 'prop:debt'], 'FS', 0, 6, 42, {push: 1.03})]},
