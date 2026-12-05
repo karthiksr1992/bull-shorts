@@ -18,6 +18,7 @@ import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
 import {WORDS, CAPS} from '@story/timeline';
 import {INTERIOR} from '@story/look';
+import * as STORY_LOOK from '@story/look';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {moodAt} from '../kits/grocery/store';
 export {TOTAL};
@@ -51,7 +52,9 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
   const P = LOOK_PREM, IN = wk ? P.interior : null;   // PREMIUM: the workshop is an interior lit by its practical lamp
   keyT.position.set(ox, 0, oz); poolT.position.set(...(IN ? INTERIOR.pool : [2.6, 0, 2.7]) as V3);
   const L0 = LOOK_LIGHT[todAt(f)];   // LOOK rig
-  const L = {...L0, hemiI: L0.hemiI * XV('fill', 1), ambI: L0.ambI * XV('fill', 1), sunI: L0.sunI * XV('sun', 1)};   // XV: A/B overrides only
+  const DEPTH = (STORY_LOOK as {DEPTH?: {fill: number; sun: number; vig: number}}).DEPTH;   // optional per-story contrast
+  const fill = XV('fill', DEPTH?.fill ?? 1);
+  const L = {...L0, hemiI: L0.hemiI * fill, ambI: L0.ambI * fill, sunI: L0.sunI * XV('sun', DEPTH?.sun ?? 1)};   // XV: A/B overrides only
   { const ev = XV('ev', 1); L.sunI *= ev; L.hemiI *= ev; L.ambI *= ev; L.rimI *= ev; L.bounceI *= ev; }
   if (IN) { L.sunI *= IN.sun; L.hemiI *= IN.sky; L.ambI *= IN.amb; L.rimI *= IN.rim; }
   // PREMIUM shadows: the light sits P.shadow.dist m away along the sun direction and its shadow camera covers +-extent m, so
@@ -131,7 +134,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   }, [camera, scene]);
   const PO = LOOK_POST[tod];   // per-tod post overrides (engine v2.1)
   fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = cInf * LOOK_DOF.cInfScale * (PO?.dof ?? 1); fx.lens.farDim = 0.08;
-  { const G = LOOK_GRADE[tod]; fx.grade.set({...G, sat: [G.sat[0], G.sat[1], XV('hsat', G.sat[2])]}, GRADE_NIGHT, k); } fx.bloom.intensity = (PO?.bloomI ?? LOOK_BLOOM.intensity) + 0.25 * k;   // LOOK
+  { const G = LOOK_GRADE[tod]; const D = (STORY_LOOK as {DEPTH?: {vig: number}}).DEPTH; fx.grade.set({...G, vig: [D?.vig ?? G.vig[0], G.vig[1]], sat: [G.sat[0], G.sat[1], XV('hsat', G.sat[2])]}, GRADE_NIGHT, k); } fx.bloom.intensity = (PO?.bloomI ?? LOOK_BLOOM.intensity) + 0.25 * k;   // LOOK
   // PREMIUM experiments (values move to look.ts once chosen)
   const P = LOOK_PREM;
   PREM.premCookie.value.x = XV('cookie', P.cookie.strength); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);

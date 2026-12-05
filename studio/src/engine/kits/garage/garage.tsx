@@ -8,9 +8,9 @@ const B: React.FC<{p: [number, number, number]; s: [number, number, number]; c: 
   <mesh geometry={box} material={m(c)} position={p} scale={s} castShadow receiveShadow />;
 export const Garage: React.FC = () => (
   <group>
-    <B p={[0, -0.1, 9]} s={[16, 0.2, 14]} c="#b8a98f" />
-    <B p={[0, 1.9, 5.5]} s={[9, 3.8, 0.2]} c="#e8d8b0" />
-    <B p={[-4.4, 1.6, 7]} s={[0.2, 3.2, 3]} c="#d9c394" />
+    <B p={[0, -0.1, 9]} s={[16, 0.2, 14]} c="#8f8272" />
+    <B p={[0, 1.9, 5.5]} s={[9, 3.8, 0.2]} c="#b9a888" />
+    <B p={[-4.4, 1.6, 7]} s={[0.2, 3.2, 3]} c="#9c8664" />
     <B p={[4.4, 1.6, 7]} s={[0.2, 3.2, 3]} c="#d9c394" />
     {/* rolled-up garage door */}
     <B p={[0, 3.25, 5.75]} s={[9, 0.35, 0.3]} c="#3f8a86" />
