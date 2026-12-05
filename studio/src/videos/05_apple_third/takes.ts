@@ -17,22 +17,22 @@ const pair = (shot: keyof typeof R, prop = 'card', size: Size = 'MS', az = 0) =>
 export const TAKES: Take[] = [
   {name: 'hook', why: 'he walks away; push in on "12 days"', keys: [
     K(R.hook, ['woz', 'jobs', 'wayne'], 'FS', 0, 6, 40, {push: 1.06}),
-    K(T('hook', '12'), 'arms:wayne', 'MS', 4, 3, 36, {move: 'pan', lead: 0.4, dur: 0.8, push: 1.06})]},
-  {name: 'name', keys: [K(R.name, 'arms:wayne', 'MS', -10, 4, 38, {push: 1.1})]},
+    K(T('hook', '12'), 'wayne', 'FS', 4, 3, 36, {move: 'pan', lead: 0.4, dur: 0.8, push: 1.04})]},
+  {name: 'name', keys: [K(R.name, 'wayne', 'FS', -10, 4, 38, {push: 1.06})]},
   {name: 'jobs', keys: [
     K(R.jobs, ['jobs', 'wayne'], 'MS', 8, 4, 40, {push: 1.04}),
     K(T('jobs', 'Steve'), 'arms:jobs', 'MS', -12, 3, 38, {move: 'arc', lead: 0.3, dur: 0.8, push: 1.07})]},
   {name: 'year', keys: [K(R.year, ['woz', 'jobs', 'wayne'], 'FS', 0, 8, 42, {push: 1.12})]},
   pair('contract', 'card', 'MS', -6), pair('logo', 'card', 'MS', 6), pair('share'),
-  {name: 'catch', keys: [K(R.catch, ['woz', 'jobs', 'wayne', 'prop:debt'], 'FS', 0, 6, 42, {push: 1.12})]},
-  {name: 'steves', keys: [K(R.steves, ['woz', 'jobs'], 'MS', 8, 4, 40, {push: 1.08})]},
+  {name: 'catch', keys: [K(R.catch, ['woz', 'jobs', 'wayne', 'prop:debt'], 'FS', 0, 6, 42, {push: 1.03})]},
+  {name: 'steves', keys: [K(R.steves, ['woz', 'jobs'], 'FS', 8, 4, 40, {push: 1.04})]},
   pair('house', 'house'),
   {name: 'lose', keys: [K(R.lose, 'wayne', 'MCU', 6, 5, 36, {push: 1.14})]},
   pair('off'), pair('cheque', 'card', 'MS', -6),
-  {name: 'grow', keys: [K(R.grow, ['woz', 'jobs', 'prop:tower'], 'FS', -8, 5, 44, {push: 1.08})]},
+  {name: 'grow', keys: [K(R.grow, ['woz', 'jobs', 'prop:tower'], 'FS', -8, 5, 46, {push: 1.0})]},
   pair('today', 'lakh'), pair('kept', 'frame', 'MS', 6),
   {name: 'mistake', keys: [K(R.mistake, ['wayne', 'man'], 'MS', 0, 4, 40, {push: 1.1})]},
-  {name: 'auction', keys: [K(R.auction, ['preacher', 'shopper', 'rancher', 'prop:sold'], 'FS', 0, 6, 44, {push: 1.14})]},
+  {name: 'auction', keys: [K(R.auction, ['preacher', 'shopper', 'rancher', 'prop:sold'], 'FS', 0, 6, 46, {push: 1.0})]},
   pair('only', 'card', 'FS'), pair('moral'), pair('end', 'card', 'MS', -4),
 ];
 export const KICKS: Kick[] = [];

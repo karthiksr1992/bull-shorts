@@ -32,7 +32,7 @@ export function stage(f: number): Stage {
     case 'catch':
       add('woz', -1.05, {expr: 'worried'}, 7.4); add('jobs', -0.35, {expr: 'worried'}); add('wayne', 0.35, {...seq(lf, [[0, 'idle', 'surprised'], [60, 'idle', 'worried']])});
       break;
-    case 'steves': add('woz', -0.55, {...seq(lf, [[0, 'shrug', 'happy']])}); add('jobs', 0.55, {...seq(lf, [[0, 'shrug', 'happy']])}); break;
+    case 'steves': add('woz', -0.75, {...seq(lf, [[0, 'shrug', 'happy']])}); add('jobs', 0.75, {...seq(lf, [[0, 'shrug', 'happy']])}); break;
     case 'house': add('wayne', H - 0.4, {...seq(lf, [[0, 'idle', 'neutral'], [16, 'present', 'worried']])}); break;
     case 'lose': add('wayne', H, {...seq(lf, [[0, 'idle', 'worried'], [8, 'slump', 'worried']])}); break;
     case 'off': add('wayne', -0.5, {expr: 'worried', gaze: [0.55, 1.1, 7.5]}); break;
@@ -42,7 +42,7 @@ export function stage(f: number): Stage {
     case 'kept': add('wayne', H - 0.5, {...seq(lf, [[0, 'idle', 'neutral'], [66, 'present', 'happy']])}); break;
     case 'mistake':
       add('wayne', H - 0.65, {...seq(lf, [[0, 'idle', 'neutral'], [45, 'idle', 'worried']])});
-      add('man', H + 0.65, {...seq(lf, [[0, 'idle', 'happy'], [30, 'present', 'happy']])});
+      add('man', H + 0.65, {expr: 'happy'});
       break;
     case 'auction':
       add('preacher', A - 1.25, {act: 'talk', talk: true, expr: 'happy'});
