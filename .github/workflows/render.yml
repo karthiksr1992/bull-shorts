@@ -26,9 +26,9 @@ jobs:
           exec > >(tee out/log.txt) 2>&1
           npm install
           npm run gates > out/checks.txt 2>&1 || echo "gates failed"
-          for L in lite full; do
+          for L in lite; do
             REMOTION_LOOK=$L npx remotion render src/index.ts Preview out/v1_$L.mp4 --gl=swangle --timeout=240000 || continue
-            ffmpeg -v error -i out/v1_$L.mp4 -vf "fps=2,scale=270:-1,tile=5x4" -frames:v 1 out/sheet_$L.jpg
+            ffmpeg -v error -i out/v1_$L.mp4 -vf "fps=1,scale=216:-1,tile=6x6" out/pages_%d.jpg
           done
           test -f out/v1_lite.mp4
       - name: Save results to the renders branch
