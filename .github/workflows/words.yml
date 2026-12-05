@@ -1,0 +1,25 @@
+name: Word timings
+on:
+  push:
+    branches: [voice]
+permissions:
+  contents: write
+jobs:
+  words:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install faster-whisper
+      - run: |
+          python - <<'P'
+          import json
+          from faster_whisper import WhisperModel
+          segs, _ = WhisperModel('small.en', compute_type='int8').transcribe('voice.mp3', word_timestamps=True)
+          json.dump([{'w': w.word.strip(), 's': round(w.start, 3), 'e': round(w.end, 3)} for s in segs for w in s.words], open('words.json', 'w'))
+          P
+          git config user.name words-bot
+          git config user.email words-bot@users.noreply.github.com
+          git add words.json
+          git commit -qm "word timings"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:words -f
