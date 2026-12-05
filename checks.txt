@@ -1,0 +1,7 @@
+
+> animated-shorts-kit@3.0.0 gates
+> tsx --tsconfig src/videos/$VIDEO/tsconfig.json src/engine/check/gates.ts
+
+warn   EDGE jobs1             x  9  f232-248  wayne face cut by the frame edge
+
+GATES: PASS  hard=0  waived=0  warnings=9
