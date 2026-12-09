@@ -61,7 +61,7 @@ export const ValueTower: React.FC<{x: number; inv: number; val: number; grow?: n
   const hi = hOf(inv), hg = Math.max(0, hOf(val) - hi) * grow;
   return (<group position={[x, 0, 6.6]}>
     <B p={[0, 0.03, 0]} s={[0.8, 0.06, 0.6]} c="#6b5a44" />
-    <B p={[0, 0.06 + hi / 2, 0]} s={[0.55, hi, 0.4]} c="#9aa5ba" />
+    {hi > 0.01 && <B p={[0, 0.06 + hi / 2, 0]} s={[0.55, hi, 0.4]} c="#9aa5ba" />}
     {hg > 0.01 && <B p={[0, 0.06 + hi + hg / 2, 0]} s={[0.55, hg, 0.4]} c="#4f9d63" />}
     {hg > 0.01 && <B p={[0, 0.06 + hi + hg + 0.04, 0]} s={[0.6, 0.08, 0.45]} c="#f2b234" />}
   </group>);

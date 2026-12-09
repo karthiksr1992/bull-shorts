@@ -17,11 +17,11 @@ export const SHOTS: Record<string, Row> = {
 export const cardPos = (s: string): {p: V3; w: number} | null => {
   const r = SHOTS[s]; if (!r || !r.card) return null;
   if (r.at === 'group') return {p: [r.zone, 2.15, 6.0], w: 0.95};
-  if (r.at === 'tower') return {p: [r.zone - 0.1, 1.05, 7.4], w: 0.85};
+  if (r.at === 'tower') return {p: [r.zone - 0.05, 2.15, 6.0], w: 0.95};
   return {p: [r.zone + 0.45, 1.05, 7.4], w: 0.85};
 };
 /** value towers: shot -> [zone, invested lakh, worth lakh, grow-in kind] */
 export const TOWERS: Record<string, [number, number, number]> = {
   rahres: [H, 0, 0], y5: [M, 6, 8], y10: [M, 12, 23], double: [M, 12, 23], arjres: [M, 30, 188], karres: [A, 18, 50],
 };
-export const TOWER_X = (zone: number) => zone + 1.6;
+export const TOWER_X = (zone: number) => zone + 0.8;

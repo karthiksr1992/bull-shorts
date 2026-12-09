@@ -26,9 +26,9 @@ const take = (n: string): Take => {
   const row = SHOTS[n], L = len(n), who = whoOf(n), group = row.at === 'group', tw = !!TOWERS[n] && row.at === 'tower';
   const card = cardPos(n) ? ['prop:c_' + n] : [];
   const sub = (single: boolean): string[] => group ? ['rahul', 'karan', 'arjun', ...card] : tw ? [who, ...card, ...(TOWERS[n] ? ['prop:t_' + n] : [])]
-    : card.length ? ['arms:' + who, ...card] : single ? ['arms:' + who] : [who];
+    : card.length ? ['arms:' + who, ...card] : [who];
   const p = PATS[pi++ % PATS.length];
-  const fixSize = (z: Size): Size => tw ? 'FS' : group ? 'MS' : z;
+  const fixSize = (z: Size): Size => tw ? 'FS' : group ? 'MS' : card.length ? z : 'FS';
   const k0: Setup = K(R[n], sub(true), fixSize(p.a[0]), p.a[1], p.a[2], p.a[3] + (tw ? 4 : 0), {push: p.push});
   const keys: Setup[] = [k0];
   if (L >= 2.6) keys.push(K(R[n] + L * 0.45, sub(true), fixSize(p.b[0]), p.b[1], p.b[2], p.b[3] + (tw ? 4 : 0), {move: p.mv, lead: 0.2, dur: Math.min(1.7, L * 0.4), push: p.push}));

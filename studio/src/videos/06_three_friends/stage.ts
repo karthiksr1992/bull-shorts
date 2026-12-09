@@ -10,7 +10,7 @@ type W = 'rahul' | 'karan' | 'arjun';
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], row = SHOTS[s.name] ?? {zone: O};
   const z = row.zone, pair = !!row.card && row.at !== 'group', tower = row.at === 'tower';
-  const x1 = tower ? z - 1.0 : pair ? z - 0.5 : z - 0.2;   // one person, beside the screen
+  const x1 = tower ? z - 0.7 : pair ? z - 0.5 : z - 0.2;   // one person, beside the screen
   const add = (who: W, x: number, o: Partial<PersonP> = {}, zz = 7.5) => P.push({who, p: [x, 0, zz], act: 'idle', expr: 'neutral', ...o});
   const group = (o: Partial<Record<W, Partial<PersonP>>> = {}) => {
     add('rahul', z - 0.85, {expr: 'happy', gaze: 'cam', ...o.rahul}, 7.4); add('karan', z, {expr: 'happy', gaze: 'cam', ...o.karan}); add('arjun', z + 0.85, {expr: 'happy', gaze: 'cam', ...o.arjun}, 7.4);
@@ -21,20 +21,20 @@ export function stage(f: number): Stage {
     case 'later': group({rahul: {expr: 'neutral'}, karan: {expr: 'neutral'}, arjun: {expr: 'neutral'}}); break;
     case 'stand': group({rahul: {expr: 'worried'}, karan: {expr: 'neutral'}, arjun: {...seq(lf, [[0, 'idle', 'happy'], [30, 'cheer', 'happy']])}}); break;
     case 'same': group({rahul: {expr: 'worried'}, karan: {expr: 'neutral'}, arjun: {expr: 'happy'}}); break;
-    case 'rahul': add('rahul', x1, {...seq(lf, [[0, 'idle', 'happy'], [12, 'present', 'smug']]), gaze: 'cam'}); break;
+    case 'rahul': add('rahul', x1, {...seq(lf, [[0, 'idle', 'happy'], [12, 'idle', 'smug']]), gaze: 'cam'}); break;
     case 'bike': add('rahul', x1, {...seq(lf, [[0, 'idle', 'happy'], [16, 'present', 'happy']])}); break;
     case 'phone': add('rahul', x1, {...seq(lf, [[0, 'idle', 'happy'], [10, 'present', 'smug']])}); break;
     case 'loan': add('rahul', x1, {...seq(lf, [[0, 'idle', 'happy'], [30, 'shrug', 'worried']])}); break;
     case 'grows': add('rahul', x1, {...seq(lf, [[0, 'idle', 'neutral'], [40, 'present', 'worried']])}); break;
     case 'rahres': add('rahul', x1, {...seq(lf, [[0, 'idle', 'worried'], [40, 'slump', 'sad']])}); break;
-    case 'karan': add('karan', x1, {...seq(lf, [[0, 'idle', 'neutral'], [14, 'present', 'neutral']]), gaze: 'cam'}); break;
+    case 'karan': add('karan', x1, {...seq(lf, [[0, 'idle', 'neutral'], [14, 'idle', 'neutral']]), gaze: 'cam'}); break;
     case 'bank': add('karan', x1, {...seq(lf, [[0, 'idle', 'neutral'], [18, 'present', 'neutral']])}); break;
     case 'yr10': add('karan', x1, {...seq(lf, [[0, 'idle', 'worried'], [30, 'present', 'happy']])}); break;
     case 'karres': add('karan', x1, {...seq(lf, [[0, 'idle', 'neutral'], [60, 'present', 'happy']])}); break;
-    case 'arjun': add('arjun', x1, {...seq(lf, [[0, 'idle', 'happy'], [10, 'present', 'proud']]), gaze: 'cam'}); break;
+    case 'arjun': add('arjun', x1, {...seq(lf, [[0, 'idle', 'happy'], [10, 'idle', 'proud']]), gaze: 'cam'}); break;
     case 'first': add('arjun', x1, {...seq(lf, [[0, 'idle', 'proud'], [10, 'present', 'proud']])}); break;
     case 'sip': add('arjun', x1, {...seq(lf, [[0, 'idle', 'happy'], [20, 'present', 'happy']])}); break;
-    case 'rest': add('arjun', x1, {...seq(lf, [[0, 'idle', 'happy'], [10, 'shrug', 'happy']]), gaze: 'cam'}); break;
+    case 'rest': add('arjun', x1, {...seq(lf, [[0, 'idle', 'happy'], [10, 'idle', 'smirk']]), gaze: 'cam'}); break;
     case 'y5': case 'y10': add('arjun', x1, {...seq(lf, [[0, 'idle', 'happy'], [20, 'present', 'happy']])}); break;
     case 'double': add('arjun', x1, {...seq(lf, [[0, 'idle', 'surprised'], [24, 'cheer', 'happy']])}); break;
     case 'arjres': add('arjun', x1, {...seq(lf, [[0, 'idle', 'surprised'], [40, 'cheer', 'happy']])}); break;
