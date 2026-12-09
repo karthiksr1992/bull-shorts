@@ -25,7 +25,7 @@ const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier 
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
 const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
-export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'wayne' | 'jobs' | 'woz';
+export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'wayne' | 'jobs' | 'woz' | 'rahul' | 'karan' | 'arjun';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -40,6 +40,9 @@ export const LOOKS: Record<Who, Look> = {
   wayne: {skin: '#f4dcc6', hair: '#8d8780', hairStyle: 'part', outfit: 'suit', main: '#8a5a32', second: '#f4ead6', accent: '#b2391f', pants: '#4a3a2c', glasses: true, shoe: '#2a1d1a'},
   jobs: {skin: '#f2d4b8', hair: '#241a16', hairStyle: 'wave', outfit: 'vest', main: '#2f6f73', second: '#f4ead6', accent: '#2c3449', pants: '#384a6b', shoe: '#3a2620'},
   woz: {skin: '#f2d6bd', hair: '#4a2a1e', hairStyle: 'bob', outfit: 'kid', main: '#d0532f', second: '#f2b234', accent: '#7a2f1c', pants: '#4a5a7a', glasses: true, mustache: true, wide: 1.1, scale: 1.0, shoe: '#2a1d1a'},
+  rahul: {skin: '#f2d6bd', hair: '#241a16', hairStyle: 'slick', outfit: 'vest', main: '#c8432a', second: '#f4ead6', accent: '#7a2f1c', pants: '#2c3449', shoe: '#2a1d1a'},
+  karan: {skin: '#e9c9a8', hair: '#3a2a22', hairStyle: 'part', outfit: 'suit', main: '#5b7fb5', second: '#f4ead6', accent: '#2c3449', pants: '#3a3a48', glasses: true, shoe: '#2a1d1a'},
+  arjun: {skin: '#f2d4b8', hair: '#1e1612', hairStyle: 'wave', outfit: 'vest', main: '#4f9d63', second: '#f4ead6', accent: '#f2b234', pants: '#384a6b', shoe: '#3a2620'},
   goldman: {skin: '#f7e4d2', hair: '#3a2a22', hairStyle: 'part', hat: 'fedora', hatCol: '#6b5240', hatBand: '#2a1f1a', outfit: 'suit', main: '#3d4a66', second: '#f4ead6', accent: '#d0532f', pants: '#2c3449', apron: true, glasses: true, shoe: '#2a1d1a'},
   woman: {skin: '#f8e6d6', hair: '#7a3b22', hairStyle: 'bob', hat: 'cloche', hatCol: '#2f6f73', hatBand: '#f2e3c0', outfit: 'dress', main: '#d0532f', second: '#f4ead6', accent: '#7a2f1c', dots: '#f2e3c0', shoe: '#4a2418'},
   man: {skin: '#f2d6bd', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#5a5866', outfit: 'overalls', main: '#ece0c6', second: '#4f7fa0', accent: '#f2b234', bigArms: true, mustache: true, wide: 1.18, shoe: '#3a2620'},
@@ -64,6 +67,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   wayne: {w: 1.0, h: 1.0, jaw: 0.04, sq: 2.25, sk: -0.02, lean: 0.012, tilt: 0},
   jobs: {w: 0.98, h: 1.0, jaw: -0.05, sq: 2.15, sk: 0.03, lean: -0.012, tilt: 0},
   woz: {w: 1.05, h: 0.98, jaw: 0.1, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0},
+  rahul: {w: 1.04, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: 0.01, tilt: 0},
+  karan: {w: 0.98, h: 1.0, jaw: -0.04, sq: 2.15, sk: -0.02, lean: -0.01, tilt: 0},
+  arjun: {w: 1.0, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: 0.0, tilt: 0},
   goldman:    {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.2, sk: 0.03, lean: 0.018, tilt: 0.1},       // dumpling, proud
   woman:      {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0.18},  // round egg, pert cloche
   man:        {w: 1.05, h: 0.97, jaw: 0.12, sq: 2.45, sk: 0.02, lean: 0.0, tilt: -0.13},     // squarish ball, strong

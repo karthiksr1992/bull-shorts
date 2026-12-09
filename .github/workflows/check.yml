@@ -1,0 +1,42 @@
+name: Check story
+on:
+  push:
+    branches: [check]
+permissions:
+  contents: write
+concurrency:
+  group: check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      VIDEO: 06_three_friends
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Gates, first 10 s, then a small full preview
+        working-directory: studio
+        run: |
+          mkdir -p out
+          exec > >(tee out/log.txt) 2>&1
+          npm install
+          npm run gates > out/checks.txt 2>&1 || echo "gates failed"
+          REMOTION_LOOK=lite npx remotion render src/index.ts Preview out/first10.mp4 --frames=0-299 --gl=swangle --timeout=240000 || true
+          test -f out/first10.mp4 && ffmpeg -v error -i out/first10.mp4 -vf "fps=2,scale=216:-1,tile=5x4" -frames:v 1 out/first10_sheet.jpg
+          REMOTION_LOOK=lite npx remotion render src/index.ts Preview out/small.mp4 --scale=0.4 --gl=swangle --timeout=240000 || true
+          test -f out/small.mp4 && ffmpeg -v error -i out/small.mp4 -vf "fps=1,scale=150:-1,tile=8x7" out/pages_%d.jpg
+      - name: Save results to the checks branch
+        if: always()
+        working-directory: studio/out
+        run: |
+          git init -q -b checks
+          git config user.name check-bot
+          git config user.email check-bot@users.noreply.github.com
+          git add -A
+          git commit -qm "check of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" checks
