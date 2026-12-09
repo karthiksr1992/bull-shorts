@@ -13,7 +13,7 @@ export function stage(f: number): Stage {
   const x1 = tower ? z - 1.0 : pair ? z - 0.5 : z - 0.2;   // one person, beside the screen
   const add = (who: W, x: number, o: Partial<PersonP> = {}, zz = 7.5) => P.push({who, p: [x, 0, zz], act: 'idle', expr: 'neutral', ...o});
   const group = (o: Partial<Record<W, Partial<PersonP>>> = {}) => {
-    add('rahul', z - 1.2, {expr: 'happy', gaze: 'cam', ...o.rahul}, 7.4); add('karan', z, {expr: 'happy', gaze: 'cam', ...o.karan}); add('arjun', z + 1.2, {expr: 'happy', gaze: 'cam', ...o.arjun}, 7.4);
+    add('rahul', z - 0.85, {expr: 'happy', gaze: 'cam', ...o.rahul}, 7.4); add('karan', z, {expr: 'happy', gaze: 'cam', ...o.karan}); add('arjun', z + 0.85, {expr: 'happy', gaze: 'cam', ...o.arjun}, 7.4);
   };
   switch (s.name) {
     case 'hook': group({rahul: seq(lf, [[0, 'idle', 'happy'], [10, 'wave', 'happy']]), arjun: seq(lf, [[0, 'idle', 'happy'], [18, 'wave', 'happy']])}); break;

@@ -5,7 +5,7 @@ export type V3 = [number, number, number];
 /** zone centre, picture kind, card position, card width */
 type Row = {zone: number; card?: CardKind; at?: 'pair' | 'group' | 'tower'};
 export const SHOTS: Record<string, Row> = {
-  hook: {zone: O}, office: {zone: O, card: 'sms', at: 'group'}, later: {zone: O, card: 'later', at: 'group'},
+  hook: {zone: O, at: 'group'}, office: {zone: O, card: 'sms', at: 'group'}, later: {zone: O, card: 'later', at: 'group'},
   rahul: {zone: H}, bike: {zone: H, card: 'bike'}, phone: {zone: H, card: 'phone'}, loan: {zone: H, card: 'loan'}, grows: {zone: H, card: 'grows'},
   karan: {zone: A}, bank: {zone: A, card: 'passbook'}, yr10: {zone: A, card: 'yr10'},
   arjun: {zone: M}, first: {zone: M, card: 'first'}, sip: {zone: M, card: 'sip'}, rest: {zone: M},
@@ -16,7 +16,7 @@ export const SHOTS: Record<string, Row> = {
 };
 export const cardPos = (s: string): {p: V3; w: number} | null => {
   const r = SHOTS[s]; if (!r || !r.card) return null;
-  if (r.at === 'group') return {p: [r.zone, 2.2, 6.0], w: 1.05};
+  if (r.at === 'group') return {p: [r.zone, 2.15, 6.0], w: 0.95};
   if (r.at === 'tower') return {p: [r.zone - 0.1, 1.05, 7.4], w: 0.85};
   return {p: [r.zone + 0.45, 1.05, 7.4], w: 0.85};
 };
