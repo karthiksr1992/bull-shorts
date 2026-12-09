@@ -1,0 +1,57 @@
+name: Render HD
+on:
+  push:
+    branches: [hd3]
+permissions:
+  contents: write
+env:
+  VIDEO: 06_three_friends
+  REMOTION_LOOK: lite
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - working-directory: studio
+        run: |
+          npm install
+          TOTAL=3076
+          A=$(( ${{ matrix.i }} * TOTAL / 12 ))
+          B=$(( (${{ matrix.i }} + 1) * TOTAL / 12 - 1 ))
+          npx remotion render src/index.ts Video part${{ matrix.i }}.mp4 --frames=$A-$B --muted --crf=19 --gl=swangle --timeout=240000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part${{ matrix.i }}
+          path: studio/part${{ matrix.i }}.mp4
+  join:
+    needs: part
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: part*
+          merge-multiple: true
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          mkdir out
+          for i in 0 1 2 3 4 5 6 7 8 9 10 11; do echo "file 'parts/part$i.mp4'"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i studio/public/voice06.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart out/BullStocks_ThreeFriends_HD_v1.mp4
+          cd out
+          git init -q -b hd3-out
+          git config user.name render-bot
+          git config user.email render-bot@users.noreply.github.com
+          git add .
+          git commit -qm "HD three friends v1"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hd3-out
