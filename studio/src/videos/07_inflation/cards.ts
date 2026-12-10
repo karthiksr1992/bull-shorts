@@ -7,7 +7,7 @@ type Row = {zone: number; who: Who[]; card?: PicKind; at: 'solo' | 'pair' | 'wal
 const {home, street, bank, exch, time, market, night} = PZ;
 /** order = story order */
 export const SHOTS: Record<string, Row> = {
-  jar: {zone: home, who: ['karan'], card: 'jar', at: 'pair'}, unseen: {zone: home, who: ['karan'], at: 'solo'},
+  jar: {zone: home, who: ['karan'], at: 'solo'}, unseen: {zone: home, who: ['karan'], at: 'solo'},
   friends: {zone: street, who: ['karan', 'arjun'], at: 'wall'}, y2006: {zone: street, who: ['karan', 'arjun'], card: 'lakh06', at: 'wall'},
   safe: {zone: bank, who: ['karan'], at: 'solo'}, account: {zone: bank, who: ['karan'], card: 'pass', at: 'pair'}, three: {zone: bank, who: ['karan'], card: 'three', at: 'pair'},
   arjun: {zone: exch, who: ['arjun'], card: 'nifty', at: 'pair'},
@@ -18,7 +18,7 @@ export const SHOTS: Record<string, Row> = {
   arjres: {zone: exch, who: ['arjun'], card: 'a10', at: 'tower', tower: [1, 9.8]},
   notlose: {zone: bank, who: ['karan'], at: 'solo'}, power: {zone: bank, who: ['karan'], card: 'power', at: 'pair'},
   inflation: {zone: night, who: ['karan'], card: 'inflation', at: 'wall'}, thief: {zone: night, who: ['karan'], at: 'solo'},
-  smart: {zone: home, who: ['karan'], card: 'safe', at: 'pair'}, slower: {zone: street, who: ['karan'], at: 'solo'},
+  smart: {zone: home, who: ['karan'], card: 'safe', at: 'wall'}, slower: {zone: street, who: ['karan'], at: 'solo'},
   today: {zone: bank, who: ['karan', 'arjun'], card: 'saving', at: 'wall'}, tomorrow: {zone: exch, who: ['arjun'], card: 'investing', at: 'wall'},
   ask: {zone: time, who: ['karan', 'arjun'], card: 'ask', at: 'wall'}, end: {zone: exch, who: ['karan', 'arjun'], card: 'brand', at: 'wall'},
 };
