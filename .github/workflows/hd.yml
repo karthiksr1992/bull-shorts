@@ -1,7 +1,7 @@
 name: Render HD
 on:
   push:
-    branches: [hd3]
+    branches: [hd7]
 permissions:
   contents: write
 env:
@@ -24,7 +24,7 @@ jobs:
       - working-directory: studio
         run: |
           npm install
-          TOTAL=3076
+          TOTAL=1947
           A=$(( ${{ matrix.i }} * TOTAL / 12 ))
           B=$(( (${{ matrix.i }} + 1) * TOTAL / 12 - 1 ))
           npx remotion render src/index.ts Video part${{ matrix.i }}.mp4 --frames=$A-$B --muted --crf=19 --gl=swangle --timeout=240000
@@ -47,11 +47,11 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg
           mkdir out
           for i in 0 1 2 3 4 5 6 7 8 9 10 11; do echo "file 'parts/part$i.mp4'"; done > list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -i studio/public/voice06.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart out/BullStocks_ThreeFriends_HD_v1.mp4
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i studio/public/voice07.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart out/BullStocks_Inflation_HD_v1.mp4
           cd out
-          git init -q -b hd3-out
+          git init -q -b hd7-out
           git config user.name render-bot
           git config user.email render-bot@users.noreply.github.com
           git add .
-          git commit -qm "HD three friends v1"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hd3-out
+          git commit -qm "HD inflation v1"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hd7-out
