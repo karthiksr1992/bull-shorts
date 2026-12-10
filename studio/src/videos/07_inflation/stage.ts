@@ -35,7 +35,8 @@ export const xOf = (name: string, who: 'karan' | 'arjun'): number => {
   if (r.who.length === 2) return who === 'karan' ? z - 0.5 : z + 0.5;
   if (r.at === 'tower') return z - 0.7;
   if (r.at === 'pair') return z - 0.5;
-  if (name === 'bigger') return z - 1.3;
+  if (name === 'bigger') return z - 1.0;
+  if (name === 'slower') return z + 0.3;
   if (r.at === 'wall') return z - 0.1;
   return z - 0.2;
 };

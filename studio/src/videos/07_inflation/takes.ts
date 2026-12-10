@@ -22,8 +22,8 @@ const subOf = (n: string): string[] => {
   const r = SHOTS[n], c = cardPos(n) ? ['prop:c_' + n] : [], z = r.zone;
   if (n === 'thief') return [`pos:${THIEF_BOX[0]},${THIEF_BOX[1]},${THIEF_BOX[2]},0.75`];
   if (n === 'inflation') return ['arms:karan', `pos:${THIEF_BOX[0]},${THIEF_BOX[1]},${THIEF_BOX[2]},0.6`, ...c];
-  if (n === 'slower') return ['arms:karan', `pos:${z + 1.9},2.0,6.5,0.9`];
-  if (n === 'bigger') return ['arms:karan', `pos:${z + 1.0},0.7,7.4,1.0`, ...c];
+  if (n === 'slower') return ['arms:karan', `pos:${z + 1.5},1.9,6.5,0.7`];
+  if (n === 'bigger') return ['arms:karan', `pos:${z + 0.5},0.7,7.4,0.8`, ...c];
   if (n === 'prices') return ['arms:karan', `pos:${z - 1.5},1.5,5.7,0.5`, ...c];
   if (z === 0 && r.at === 'solo') return [r.who[0], 'pos:1.0,0.8,7.0,0.7'];
   if (r.who.length === 2) return [...r.who, ...c];
@@ -35,7 +35,7 @@ let pi = 0, last: Setup | null = null;
 const take = (n: string, i: number): Take => {
   const r = SHOTS[n], L = len(n), sub = subOf(n), tall = r.at === 'tower' || r.at === 'solo' || n === 'slower';
   const p = PATS[pi++ % PATS.length];
-  const size = (z: Size): Size => r.at === 'tower' ? 'FS' : r.who.length === 2 ? 'FS' : r.at === 'solo' ? 'FS' : z;
+  const size = (z: Size): Size => r.at === 'tower' ? 'FS' : n === 'slower' ? 'MS' : r.at === 'pair' ? z : 'FS';
   const sy = tall ? 0.2 : 0.12, az0 = p.a[1], el0 = Math.max(p.a[2], r.at === 'tower' ? 7 : 3);
   const prev = names[i - 1], cross = prev && SHOTS[prev].zone !== r.zone && last;
   const keys: Setup[] = [];

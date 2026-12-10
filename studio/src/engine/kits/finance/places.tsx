@@ -168,7 +168,7 @@ export const Market: React.FC<{tag: number; carts: boolean}> = ({tag, carts}) =>
     {[...Array(7)].map((_, i) => <B key={'r' + i} p={[1.8 + i * 0.36, y + 0.15, 5.9]} s={[0.28, 0.24, 0.3]} c={['#2f6f43', '#c9822a', '#c8212a', '#f4ead6', '#2f5a8a', '#f2b234', '#8a5aa0'][(i + j) % 7]} />)}</group>)}
   <B p={[0, 1.2, 5.62]} s={[1.8, 2.2, 0.06]} c="#cfc29a" />
   <Pic kind="tag" p={[-1.5, 1.5, 5.7]} w={0.8} k={tag} />
-  {carts && <><Cart p={[0.3, 0, 7.4]} n={12} /><Cart p={[1.7, 0, 7.4]} n={6} /></>}
+  {carts && <><Cart p={[0.2, 0, 7.4]} n={12} /><Cart p={[1.5, 0, 7.4]} n={6} /></>}
 </group>);
 
 // ---------- 7. NIGHT alley: lamp, thief with a sack ----------
@@ -197,4 +197,11 @@ export const Night: React.FC<{f: number; on: boolean}> = ({f, on}) => {
 export const Confetti: React.FC<{f: number; x: number}> = ({f, x}) => (<group position={[x, 0, 6.6]}>
   {[...Array(36)].map((_, i) => { const a = (i * 97) % 100 / 100, b = (i * 53) % 100 / 100, c = (i * 31) % 100 / 100, t = f / 30, y = 3.4 - ((t * (1.0 + c * 0.5) + c * 3.4) % 3.4);
     return <B key={i} p={[(a - 0.5) * 3.6, y, (b - 0.5) * 1.0]} s={[0.08, 0.08, 0.02]} c={['#f2b234', '#c8212a', '#2f5a8a', '#3ddc84', '#fff'][i % 5]} />; })}
+</group>);
+
+// ---------- the world around the places: ground and a far skyline, so the camera travels over a real city between them ----------
+export const World: React.FC = () => (<group>
+  <B p={[0, -0.32, 14]} s={[300, 0.2, 60]} c="#9aa7a3" />
+  {[...Array(46)].map((_, i) => { const x = -110 + i * 4.8, h = 5 + ((i * 37) % 11), w = 3 + ((i * 17) % 3);
+    return <B key={i} p={[x, h / 2, -9 - (i % 3) * 3]} s={[w, h, 2.5]} c={['#b9c7d6', '#a7b8cc', '#c6d2de', '#9fb2c8'][i % 4]} />; })}
 </group>);
