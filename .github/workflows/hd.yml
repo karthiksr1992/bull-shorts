@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 env:
-  VIDEO: 06_three_friends
+  VIDEO: 07_inflation
   REMOTION_LOOK: lite
 jobs:
   part:

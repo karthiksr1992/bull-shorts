@@ -57,8 +57,8 @@ export const SipRoom: React.FC = () => (<group position={[ZONE.sip, 0, 0]}>
 
 /** value tower: grey = money put in, green = growth; heights use a square-root scale (lakh). grow 0..1 reveals the growth part */
 export const hOf = (lakh: number) => 0.17 * Math.sqrt(Math.max(0, lakh));
-export const ValueTower: React.FC<{x: number; inv: number; val: number; grow?: number}> = ({x, inv, val, grow = 1}) => {
-  const hi = hOf(inv), hg = Math.max(0, hOf(val) - hi) * grow;
+export const ValueTower: React.FC<{x: number; inv: number; val: number; grow?: number; sc?: number}> = ({x, inv, val, grow = 1, sc = 1}) => {
+  const hi = hOf(inv) * sc, hg = Math.max(0, hOf(val) * sc - hi) * grow;
   return (<group position={[x, 0, 6.6]}>
     <B p={[0, 0.03, 0]} s={[0.8, 0.06, 0.6]} c="#6b5a44" />
     {hi > 0.01 && <B p={[0, 0.06 + hi / 2, 0]} s={[0.55, hi, 0.4]} c="#9aa5ba" />}
