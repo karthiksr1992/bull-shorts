@@ -33,12 +33,15 @@ const SEGS: Seg[] = [
   {k: 'fly', who: 'son', to: 'father', a: S(184.3), b: S(184.8)}, {k: 'hold', who: 'father', a: S(184.8), b: S(223.0)},
   {k: 'fly', who: 'father', to: 'son', a: S(223.0), b: S(223.5)}, {k: 'hold', who: 'son', a: S(223.5), b: S(259.0)},
 ];
-const hammering = (st: Stage, who: string) => st.people.find((p: PersonP) => p.who === who)?.act === 'hammer';
-const Hammer: React.FC<{p: V3; ph: number}> = ({p, ph}) => {
-  const s = 0.5 + 0.5 * Math.sin(ph);
-  return (<group position={p} rotation={[0, 0, -0.35 - 1.5 * (1 - s)]}>
-    <mesh position={[0, 0.2, 0]} scale={[0.03, 0.55, 0.03]}><cylinderGeometry args={[1, 1, 1, 8]} /><meshToonMaterial color="#6a4a2e" /></mesh>
-    <mesh position={[0, 0.5, 0]} scale={[0.2, 0.1, 0.09]}><boxGeometry args={[1, 1, 1]} /><meshToonMaterial color="#4a4e58" /></mesh>
+const hammering = (st: Stage, who: string) => { const a = st.people.find((p: PersonP) => p.who === who)?.act; return a === 'hammer' || a === 'hammerB'; };
+const phaseOf = (st: Stage, who: string) => (st.people.find((p: PersonP) => p.who === who)?.act === 'hammerB' ? Math.PI : 0);
+/** the hammer is the arm's extension: its axis runs shoulder -> hand, so it rises on the up-swing and comes down on the anvil */
+const Hammer: React.FC<{p: V3; sh: V3}> = ({p, sh}) => {
+  const ang = Math.atan2(p[1] - sh[1], p[0] - sh[0]);
+  return (<group position={p} rotation={[0, 0, ang - Math.PI / 2]}>
+    <mesh position={[0, 0.2, 0]} scale={[0.035, 0.5, 0.035]}><cylinderGeometry args={[1, 1, 1, 8]} /><meshToonMaterial color="#6a4a2e" /></mesh>
+    <mesh position={[0, 0.48, 0]} scale={[0.07, 0.11, 0.11]}><boxGeometry args={[1, 1, 1]} /><meshToonMaterial color="#4a4e58" /></mesh>
+    <mesh position={[0, 0.48, 0]} scale={[0.21, 0.1, 0.1]}><boxGeometry args={[1, 1, 1]} /><meshToonMaterial color="#5a5f6b" /></mesh>
   </group>);
 };
 const Blister: React.FC<{p: V3; burst: boolean; r: number}> = ({p, burst, r}) => (
@@ -56,16 +59,17 @@ export const SetBefore: React.FC<P> = ({f, st, cam}) => {
   for (const g of SEGS) {
     if (f < g.a || f >= g.b) continue;
     if (g.k === 'hold') { if (hammering(st, g.who)) continue; const p = hand(st, g.who, f, cam); if (p) coin = <Coin p={p} spin={0.2} />; }
-    else if (g.k === 'fly') { const p0 = hand(st, g.who, f, cam), p1 = hand(st, g.to!, f, cam); if (p0 && p1) { const t = (f - g.a) / (g.b - g.a), e = t * t * (3 - 2 * t); coin = <Coin p={[p0[0] + (p1[0] - p0[0]) * e, p0[1] + (p1[1] - p0[1]) * e + 0.12 * Math.sin(Math.PI * t), p0[2] + (p1[2] - p0[2]) * e]} spin={t * 7} />; } }
+    else if (g.k === 'fly') { const p0 = hand(st, g.who, f, cam), p1 = hand(st, g.to!, f, cam); if (p0 && p1) { const t = (f - g.a) / (g.b - g.a), e = t; coin = <Coin p={[p0[0] + (p1[0] - p0[0]) * e, p0[1] + (p1[1] - p0[1]) * e + 0.55 * Math.sin(Math.PI * t), p0[2] + (p1[2] - p0[2]) * e]} spin={t * 16} />; } }
     else { const h0 = hand(stage(g.a), g.who, g.a, cam); if (h0) { const t = (f - g.a) / (g.b - g.a), e = t * t * 0.7 + t * 0.3, fx = FIRE[0] + PZ2.hearth;
       coin = <Coin p={[h0[0] + (fx - h0[0]) * e, h0[1] + (FIRE[1] + 0.25 - h0[1]) * e + 0.14 * Math.sin(Math.PI * Math.min(1, t * 1.6)) * (1 - t), h0[2] + (FIRE[2] - h0[2]) * e]} spin={t * 9} lit={t > 0.7 ? 1 : 0} s={1 - 0.3 * cl((t - 0.8) * 5)} />; } }
   }
   // hammers + sparks (workshop)
   const hammers: React.ReactNode[] = [], sparks: React.ReactNode[] = [];
   if (row && row.zone === PZ2.forge) for (const who of ['son', 'rancher']) if (hammering(st, who)) {
-    const p = hand(st, who, f, cam); if (p) hammers.push(<Hammer key={who} p={p} ph={f * 0.42} />);
-    const since = ((((f * 0.42) % (2 * Math.PI)) - 4.71 + 2 * Math.PI) % (2 * Math.PI)) / 0.42;
-    if (since < 7 && who === 'rancher') for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.4, u = since / 7; sparks.push(<mesh key={i} material={MAT_FIRE_SPARK} position={[PZ2.forge + 0.0 + Math.cos(a) * 0.5 * u, 1.2 + 0.5 * u * (1 - u) * 3 + Math.sin(a) * 0.1, 6.95 + Math.sin(a) * 0.3 * u]} scale={0.03 * (1 - u * 0.5)}><sphereGeometry args={[1, 6, 5]} /></mesh>); }
+    const p = hand(st, who, f, cam), pe = st.people.find((q: PersonP) => q.who === who);
+    if (p && pe) { const sh = charPts(pe, f, cam).shoulders; hammers.push(<Hammer key={who} p={p} sh={[sh.x, sh.y, sh.z]} />); }
+    const since = ((((f * 0.42 + phaseOf(st, who)) % (2 * Math.PI)) - 4.71 + 4 * Math.PI) % (2 * Math.PI)) / 0.42;
+    if (since < 7) for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.4, u = since / 7; sparks.push(<mesh key={who + i} material={MAT_FIRE_SPARK} position={[PZ2.forge + 0.0 + Math.cos(a) * 0.5 * u, 1.2 + 0.5 * u * (1 - u) * 3 + Math.sin(a) * 0.1, 6.95 + Math.sin(a) * 0.3 * u]} scale={0.03 * (1 - u * 0.5)}><sphereGeometry args={[1, 6, 5]} /></mesh>); }
   }
   // blisters on the son's hands
   const bl: React.ReactNode[] = [];

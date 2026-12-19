@@ -8,7 +8,7 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'reach' | 'grab';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'hammerB' | 'reach' | 'grab' | 'cry' | 'toss' | 'catch';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -56,11 +56,11 @@ export type Pose = {
   x: number; y: number; sq: number; lean: number; tilt: number; tsy: number; sh: number;
   hd: number; hy: number; turn: number; look: number; lookY: number; brow: number; hat: number;
   aL: Arm; aR: Arm; lL: Leg; lR: Leg; stL: number; stR: number; hL: HandK; hR: HandK;
-  expr: Expr; vis: Vis; blink: boolean; sweat: number; swing: number;
+  expr: Expr; vis: Vis; blink: boolean; sweat: number; swing: number; tear: number;
 };
-const NUM: (keyof Pose)[] = ['x', 'y', 'sq', 'lean', 'tilt', 'tsy', 'sh', 'hd', 'hy', 'turn', 'look', 'lookY', 'brow', 'hat', 'stL', 'stR', 'sweat', 'swing'];
+const NUM: (keyof Pose)[] = ['x', 'y', 'sq', 'lean', 'tilt', 'tsy', 'sh', 'hd', 'hy', 'turn', 'look', 'lookY', 'brow', 'hat', 'stL', 'stR', 'sweat', 'swing', 'tear'];
 const base = (): Pose => ({x: 0, y: 0, sq: 1, lean: 0, tilt: 0, tsy: 1, sh: 0, hd: 0, hy: 0, turn: 0, look: 0, lookY: 0, brow: 0, hat: 0,
-  aL: [0.08, 0.06, 0], aR: [0.08, 0.06, 0], lL: [0.03, 0, 0, 0], lR: [0.03, 0, 0, 0], stL: 1, stR: 1, hL: 'fist', hR: 'fist', expr: 'neutral', vis: 'M', blink: false, sweat: 0, swing: 0});
+  aL: [0.08, 0.06, 0], aR: [0.08, 0.06, 0], lL: [0.03, 0, 0, 0], lR: [0.03, 0, 0, 0], stL: 1, stR: 1, hL: 'fist', hR: 'fist', expr: 'neutral', vis: 'M', blink: false, sweat: 0, swing: 0, tear: 0});
 function blend(a: Pose, b: Pose, k: number): Pose {
   const o = {...(k < 0.5 ? a : b)} as Pose;
   for (const n of NUM) (o as any)[n] = lerp(a[n] as number, b[n] as number, k);
@@ -119,6 +119,8 @@ function walk(c: Ctx, amp = 1, pace = c.pace): Pose {
   p.tsy = 1 + 0.018 * Math.cos(2 * ph + 0.4);
   return p;
 }
+const hammerAct = (c: Ctx, ph0: number): Pose => { const p = idle(c), a = c.f * 0.42 + ph0, s = 0.5 + 0.5 * Math.sin(a), hit = Math.max(0, 1 - Math.abs((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - 4.71) * 2.2);
+  p.aR = blendArm([0.45, 0.5, 0.05], [2.45, 0.3, 0], s * s * (3 - 2 * s)); p.hR = 'fist'; p.aL = HIP_HAND; p.lean = 0.03 + 0.07 * (1 - s); p.y = -0.012 * hit; p.sweat = 1; p.hd = 0.05 * (1 - s); return p; };
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
   walk: (c) => walk(c),
@@ -236,11 +238,13 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   },
   hold: (c) => { const p = idle(c), e = backOut(c.lf / 9); p.aR = blendArm(p.aR, [0.95, 0.95, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.hd = 0.04 + 0.01 * Math.sin(c.f * 0.12); p.look = 0.3; return p; },
   drop: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm([0.95, 0.95, 0.1], [1.1, 0.4, 0.1], e); p.hR = 'open'; p.aL = HIP_HAND; p.hd = 0.05; p.look = 0.6; return p; },
-  hammer: (c) => { const p = idle(c), s = 0.5 + 0.5 * Math.sin(c.f * 0.42), hit = Math.max(0, 1 - Math.abs(((c.f * 0.42) % (2 * Math.PI)) - 4.71) * 2.2);
-    p.aR = blendArm([0.95, 0.75, 0.1], [2.5, 0.3, 0], s); p.hR = 'fist'; p.aL = blendArm([0.7, 0.9, 0.1], [1.2, 0.8, 0.1], 1 - s); p.hL = 'fist';
-    p.lean = 0.05 + 0.06 * (1 - s); p.y = -0.012 * hit; p.sweat = 1; p.hd = 0.05 * (1 - s); return p; },
+  hammer: (c) => hammerAct(c, 0),
+  hammerB: (c) => hammerAct(c, Math.PI),
   reach: (c) => { const p = idle(c), e = backOut(c.lf / 9); p.aR = blendArm(p.aR, [1.35, 0.45, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.lean = 0.04 * e; p.hd = 0.05; p.look = 0.5; return p; },
   grab: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm(p.aR, [1.5, 0.35, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.lean = 0.07 * e; p.hd = 0.07; p.look = 0.4; return p; },
+  cry: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.tear = 1; p.hd = 0.06 + 0.012 * Math.sin(c.f * 0.5); p.sh = 0.012 * Math.sin(c.f * 0.5); p.aR = blendArm(p.aR, [0.9, 1.35, 0.1], e * 0.5); p.hR = 'fist'; p.aL = HIP_HAND; p.look = 0.0; return p; },
+  toss: (c) => { const p = idle(c), e = backOut(c.lf / 5); p.aR = blendArm([0.95, 0.95, 0.1], [1.75, 0.55, 0.1], e); p.hR = 'open'; p.aL = HIP_HAND; p.lean = 0.05 * e; p.hd = 0.05; p.look = 0.5; return p; },
+  catch: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm(p.aR, [1.5, 0.5, 0.1], e); p.hR = 'open'; p.aL = HIP_HAND; p.hd = 0.05; p.look = 0.4; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
@@ -429,6 +433,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
                   <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
                   <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} />
                   <Part p={accTex(c.who)} z={0.002} />
+                  {p.tear > 0.5 && [-1, 1].map((sd) => <Part key={sd} p={sweatTex()} x={sd * 0.075 + p.look * 0.01} y={-0.045 - ((f * 0.0045 + (sd > 0 ? 0.05 : 0)) % 0.1)} z={0.0025} />)}
                 </group>}
                 {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}
                 {p.sweat > 0.5 && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}
