@@ -71,7 +71,6 @@ export const Hearth: React.FC<{x: number; f: number; fire?: boolean}> = ({x, f, 
   <mesh geometry={cyl} material={tm('#3a2a20')} position={[1.5, 0.41, 6.3]} scale={[0.62, 0.02, 0.62]} />
   <mesh geometry={cyl} material={tm('#4a301e')} position={[1.35, 0.5, 6.3]} scale={[0.07, 0.55, 0.07]} rotation={[0, 0, 1.2]} />
   <mesh geometry={cyl} material={tm('#3a2616')} position={[1.65, 0.5, 6.3]} scale={[0.07, 0.55, 0.07]} rotation={[0, 0, -1.2]} />
-  <B p={[1.5, 0.9, 5.7]} s={[1.9, 1.8, 0.3]} c="#4e3f33" />
   {fire && <Fire f={f} />}
   {/* oil lamp on the wall, pots, a mat */}
   <B p={[-0.6, 2.6, 5.66]} s={[0.12, 0.3, 0.08]} c="#5a3a24" /><mesh geometry={sph} material={gm('#ffd27a')} position={[-0.6, 2.82, 5.7]} scale={[0.07, 0.1, 0.07]} />
