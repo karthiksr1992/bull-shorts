@@ -35,7 +35,7 @@ const take = (n: string, i: number): Take => {
   const a = (at: number, o: Partial<Setup>) => K(at, sub, size(p.a[0]), p.a[1], p.a[2], p.a[3] + (many ? 4 : 0), {push: p.push, sy, ...o});
   /** a change of place is a hard cut hidden behind a swish (whip pan + blur): the camera never flies through the other rooms, so no flash frames */
   keys.push(a(R[n], {}));
-  if (cross) WHIPS.push({t: R[n], s: (wi++ % 2 ? -1 : 1)});
+  void cross;   // place changes are plain hard cuts (swish whips caused 1-frame alternation)
   if (L >= 2.4) keys.push(K(R[n] + Math.max(0.9, L * 0.5), sub, size(p.b[0]), p.b[1], p.b[2], p.b[3] + (many ? 4 : 0), {move: p.mv, lead: 0.2, dur: Math.min(1.7, L * 0.42), push: p.push, sy}));
   last = keys[keys.length - 1];
   return {name: n, keys};
