@@ -7,6 +7,6 @@ export const SHOTS: Record<string, Row> = {
 };
 /** the father stands left of the hearth, facing the camera */
 export const FATHER_P: V3 = [-0.35, 0, 7.5];
-export const FATHER_OLD: V3 = [-2.0, 0, 7.5];
-export const CARD_P: V3 = [0.55, 2.0, 6.2];
+export const FATHER_OLD: V3 = [-2.3, 0, 7.5];
+export const CARD_P: V3 = [-0.3, 2.0, 6.2];
 export const CARD_W = 1.5;
