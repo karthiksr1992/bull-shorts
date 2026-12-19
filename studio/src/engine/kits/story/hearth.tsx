@@ -11,7 +11,7 @@ const toon = new Map<string, THREE.MeshToonMaterial>();
 const tm = (c: string) => { let x = toon.get(c); if (!x) { x = new THREE.MeshToonMaterial({color: c}); toon.set(c, x); } return x; };
 
 /** where the fire is (world, relative to the hearth zone x) */
-export const FIRE: V3 = [1.7, 0.6, 6.3];
+export const FIRE: V3 = [1.5, 0.6, 6.3];
 /** flickering flame: three tongues + sparks, driven by the frame number f */
 const Fire: React.FC<{f: number}> = ({f}) => {
   const fl = (a: number, b: number) => 0.5 + 0.5 * Math.sin(f * a + b);
@@ -31,19 +31,19 @@ const Fire: React.FC<{f: number}> = ({f}) => {
   </group>);
 };
 /** the 25 paisa coin: chunky so it reads in close-ups */
-export const Coin: React.FC<{p: V3; spin?: number; s?: number; lit?: number}> = ({p, spin = 0, s = 1, lit = 0}) => (
+export const Coin: React.FC<{p: V3; spin?: number; s?: number; lit?: number}> = ({p, spin = 0, s: s0 = 1, lit = 0}) => { const s = s0 * 1.6; return (
   <group position={p} rotation={[Math.PI / 2 - 0.35, spin, 0.2]} scale={s}>
     <mesh geometry={cyl} material={lit > 0 ? gm('#ffd9a0') : tm('#d4d8de')} scale={[0.075, 0.012, 0.075]} />
     <mesh geometry={cyl} material={tm('#9aa1ab')} scale={[0.057, 0.0135, 0.057]} />
   </group>
-);
+); };
 const Pot: React.FC<{p: V3; r: number; h: number; c: string}> = ({p, r, h, c}) => (<group position={p}>
   <mesh geometry={cyl} material={tm(c)} position={[0, h / 2, 0]} scale={[r, h, r]} castShadow /><mesh geometry={sph} material={tm(c)} position={[0, h, 0]} scale={[r * 0.8, r * 0.35, r * 0.8]} />
 </group>);
 
 export const Hearth: React.FC<{x: number; f: number; fire?: boolean}> = ({x, f, fire = true}) => (<group position={[x, 0, 0]}>
   {/* mud floor, clay walls to a dark roof */}
-  <B p={[0, -0.1, 9]} s={[16, 0.2, 14]} c="#5a3e2a" />
+  <B p={[0, -0.1, 14]} s={[60, 0.2, 40]} c="#5a3e2a" />
   <B p={[0, 3.2, 5.5]} s={[9, 6.4, 0.2]} c="#8a6446" /><B p={[0, 0.5, 5.62]} s={[9, 1.0, 0.06]} c="#6e4c34" />
   <B p={[-4.4, 3.0, 7]} s={[0.2, 6, 5]} c="#7d593d" /><B p={[4.4, 3.0, 7]} s={[0.2, 6, 5]} c="#7d593d" />
   <B p={[0, 6.4, 8]} s={[9, 0.3, 10]} c="#2e1d12" /><B p={[0, 3.55, 5.9]} s={[9, 0.22, 0.4]} c="#3a2616" />
@@ -52,11 +52,11 @@ export const Hearth: React.FC<{x: number; f: number; fire?: boolean}> = ({x, f, 
   {/* small window, night sky */}
   <B p={[-2.5, 2.3, 5.63]} s={[1.0, 1.0, 0.06]} c="#1c2442" /><B p={[-2.5, 2.3, 5.68]} s={[0.07, 1.0, 0.04]} c="#3a2616" /><B p={[-2.5, 2.3, 5.68]} s={[1.0, 0.07, 0.04]} c="#3a2616" />
   {/* clay stove (chulha): stone ring, ash bed, two logs */}
-  <mesh geometry={cyl} material={tm('#8d7762')} position={[1.7, 0.2, 6.3]} scale={[0.85, 0.4, 0.85]} castShadow />
-  <mesh geometry={cyl} material={tm('#3a2a20')} position={[1.7, 0.41, 6.3]} scale={[0.62, 0.02, 0.62]} />
-  <mesh geometry={cyl} material={tm('#4a301e')} position={[1.55, 0.5, 6.3]} scale={[0.07, 0.55, 0.07]} rotation={[0, 0, 1.2]} />
-  <mesh geometry={cyl} material={tm('#3a2616')} position={[1.85, 0.5, 6.3]} scale={[0.07, 0.55, 0.07]} rotation={[0, 0, -1.2]} />
-  <B p={[1.7, 0.9, 5.7]} s={[1.9, 1.8, 0.3]} c="#6e5a48" />
+  <mesh geometry={cyl} material={tm('#6b5a4c')} position={[1.5, 0.2, 6.3]} scale={[0.85, 0.4, 0.85]} castShadow />
+  <mesh geometry={cyl} material={tm('#3a2a20')} position={[1.5, 0.41, 6.3]} scale={[0.62, 0.02, 0.62]} />
+  <mesh geometry={cyl} material={tm('#4a301e')} position={[1.35, 0.5, 6.3]} scale={[0.07, 0.55, 0.07]} rotation={[0, 0, 1.2]} />
+  <mesh geometry={cyl} material={tm('#3a2616')} position={[1.65, 0.5, 6.3]} scale={[0.07, 0.55, 0.07]} rotation={[0, 0, -1.2]} />
+  <B p={[1.5, 0.9, 5.7]} s={[1.9, 1.8, 0.3]} c="#4e3f33" />
   {fire && <Fire f={f} />}
   {/* oil lamp on the wall, pots, a mat */}
   <B p={[-0.6, 2.6, 5.66]} s={[0.12, 0.3, 0.08]} c="#5a3a24" /><mesh geometry={sph} material={gm('#ffd27a')} position={[-0.6, 2.82, 5.7]} scale={[0.07, 0.1, 0.07]} />
