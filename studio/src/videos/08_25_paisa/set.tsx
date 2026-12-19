@@ -2,6 +2,7 @@ import React from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
 import {Hearth, Coin, FIRE, useCard} from '../../engine/kits/story/hearth';
+import {Hut, Study, Yard, Ground, PZ2} from '../../engine/kits/story/places';
 import {charPts} from '../../engine/camera/camera';
 import {shotAt, stage, type Stage} from './stage';
 import {SHOT_START} from './timeline';
@@ -22,7 +23,8 @@ export const SetBefore: React.FC<P> = ({f, cam}) => {
     coin = <Coin p={[h0[0] + (FIRE[0] - h0[0]) * e, h0[1] + (FIRE[1] + 0.25 - h0[1]) * e + 0.14 * Math.sin(Math.PI * Math.min(1, t * 1.6)) * (1 - t), h0[2] + (FIRE[2] - h0[2]) * e]} spin={t * 9} lit={t > 0.7 ? 1 : 0} s={1 - 0.3 * cl((t - 0.8) * 5)} />;
   }
   return (<group>
-    <Hearth x={0} f={f} />
+    <Ground />
+    <Hearth x={PZ2.hearth} f={f} /><Hut x={PZ2.hut} /><Study x={PZ2.study} /><Yard x={PZ2.yard} />
     {coin}
     {nm === 'old' && <mesh position={CARD_P} scale={[CARD_W, CARD_W * 1.25, 1]} material={card}><planeGeometry args={[1, 1]} /></mesh>}
   </group>);

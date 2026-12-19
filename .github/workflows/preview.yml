@@ -1,0 +1,80 @@
+name: Preview story
+on:
+  push:
+    branches: [prev8]
+permissions:
+  contents: write
+env:
+  VIDEO: 08_25_paisa
+  REMOTION_LOOK: lite
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: studio
+        run: |
+          npm install
+          mkdir -p out
+          npm run gates > out/checks.txt 2>&1 || echo "gates failed"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gates
+          path: studio/out/checks.txt
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - working-directory: studio
+        run: |
+          npm install
+          TOTAL=1473
+          A=$(( ${{ matrix.i }} * TOTAL / 6 ))
+          B=$(( (${{ matrix.i }} + 1) * TOTAL / 6 - 1 ))
+          npx remotion render src/index.ts Preview part${{ matrix.i }}.mp4 --frames=$A-$B --muted --crf=22 --gl=swangle --timeout=240000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part${{ matrix.i }}
+          path: studio/part${{ matrix.i }}.mp4
+  join:
+    needs: [part, gates]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: part*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          path: gatesout
+          name: gates
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          mkdir out
+          for i in 0 1 2 3 4 5; do echo "file 'parts/part$i.mp4'"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i studio/public/voice08.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart out/preview.mp4
+          ffmpeg -v error -i out/preview.mp4 -vf "fps=0.41,scale=320:-1,tile=4x5" -frames:v 1 out/sheet.jpg
+          cp gatesout/checks.txt out/checks.txt
+          cd out
+          git init -q -b prev8-out
+          git config user.name render-bot
+          git config user.email render-bot@users.noreply.github.com
+          git add .
+          git commit -qm "preview"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prev8-out

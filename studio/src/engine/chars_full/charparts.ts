@@ -25,7 +25,7 @@ const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier 
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
 const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
-export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'wayne' | 'jobs' | 'woz' | 'rahul' | 'karan' | 'arjun' | 'father' | 'son' | 'mother' | 'friend';
+export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'wayne' | 'jobs' | 'woz' | 'rahul' | 'karan' | 'arjun' | 'father' | 'son' | 'mother' | 'friend' | 'young' | 'baby';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -42,6 +42,8 @@ export const LOOKS: Record<Who, Look> = {
   woz: {skin: '#f2d6bd', hair: '#4a2a1e', hairStyle: 'bob', outfit: 'kid', main: '#d0532f', second: '#f2b234', accent: '#7a2f1c', pants: '#4a5a7a', glasses: true, mustache: true, wide: 1.1, scale: 1.0, shoe: '#2a1d1a'},
   rahul: {skin: '#f2d6bd', hair: '#241a16', hairStyle: 'slick', outfit: 'vest', main: '#c8432a', second: '#f4ead6', accent: '#7a2f1c', pants: '#2c3449', shoe: '#2a1d1a'},
   karan: {skin: '#e9c9a8', hair: '#4a3426', hairStyle: 'part', outfit: 'suit', main: '#5b7fb5', second: '#f4ead6', accent: '#2c3449', pants: '#3a3a48', glasses: true, shoe: '#2a1d1a'},
+  young: {skin: '#dcb592', hair: '#1e1612', hairStyle: 'part', outfit: 'vest', main: '#d8c8a0', second: '#f4ead6', accent: '#b0782e', pants: '#f1e7cf', shoe: '#6a4a2e'},
+  baby: {skin: '#e8c4a2', hair: '#1e1612', hairStyle: 'kid', outfit: 'kid', main: '#f6e7c0', second: '#f4ead6', accent: '#f2b234', scale: 0.42, headK: 1.3, shoe: '#6a4a2e'},
   father: {skin: '#dcb592', hair: '#cfcac4', hairStyle: 'part', outfit: 'vest', main: '#efe2c4', second: '#f4ead6', accent: '#b0782e', pants: '#f1e7cf', mustache: true, wide: 1.06, shoe: '#6a4a2e'},
   son: {skin: '#e3bf9d', hair: '#1e1612', hairStyle: 'kid', outfit: 'vest', main: '#c8432a', second: '#f4ead6', accent: '#f2b234', pants: '#2c3449', shoe: '#3a2620'},
   mother: {skin: '#e3bf9d', hair: '#2a1f1a', hairStyle: 'bun', outfit: 'dress', main: '#a8443a', second: '#f4ead6', accent: '#f2b234', dots: '#f2d9a8', shoe: '#4a2418'},
@@ -74,6 +76,8 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   rahul: {w: 1.04, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: 0.01, tilt: 0},
   karan: {w: 0.98, h: 1.0, jaw: -0.04, sq: 2.15, sk: -0.02, lean: -0.01, tilt: 0},
   arjun: {w: 1.0, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: 0.0, tilt: 0},
+  young: {w: 1.0, h: 1.0, jaw: 0.0, sq: 2.2, sk: 0.02, lean: 0.0, tilt: 0},
+  baby: {w: 1.0, h: 1.0, jaw: -0.05, sq: 2.05, sk: 0.0, lean: 0.0, tilt: 0},
   father: {w: 1.04, h: 0.98, jaw: 0.07, sq: 2.25, sk: -0.02, lean: 0.012, tilt: 0},
   son: {w: 1.0, h: 1.0, jaw: -0.02, sq: 2.2, sk: 0.03, lean: -0.008, tilt: 0},
   mother: {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.02, lean: -0.012, tilt: 0},

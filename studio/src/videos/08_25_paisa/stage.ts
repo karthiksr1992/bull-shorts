@@ -3,27 +3,26 @@ import {autoGaze} from '../../engine/core/staging';
 import {PersonP, seq} from '../../engine/chars/rig';
 import type {CarP, MeterP, Things} from '../../engine/kits/downtown/street';
 import type {CartP} from '../../engine/kits/grocery/store';
-import {SHOTS, FATHER_P, FATHER_OLD} from './cards';
+import {SHOTS} from './cards';
 import {SHOT_START} from './timeline';
 export {TOTAL, shotAt};
 export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: CarP[]; meters: MeterP[]; things: Things; clock: number; nStoryCars: number};
-type Act = [number, string, string][];
-/** what the father does in each shot: [local frame, act, expression] */
-const ACT: Record<string, Act> = {
-  hook: [[0, 'idle', 'neutral'], [10, 'hold', 'neutral']],
-  coin: [[0, 'hold', 'neutral'], [9, 'drop', 'sad']],
-  saved: [[0, 'idle', 'sad'], [20, 'idle', 'worried']],
-  old: [[0, 'idle', 'neutral'], [30, 'idle', 'neutral']],
-};
+const names = Object.keys(SHOTS);
 const place = (name: string, lf: number): PersonP[] => {
-  const P: PersonP[] = [];
-  for (const w of SHOTS[name].who) P.push({who: w, p: name === 'old' ? FATHER_OLD : FATHER_P, act: 'idle', expr: 'neutral', ...seq(lf, ACT[name] as any), gaze: 'cam'} as PersonP);
+  const r = SHOTS[name], P: PersonP[] = [];
+  for (const pe of r.people) {
+    let dx = pe.dx;
+    if (pe.path) { const a = pe.path; dx = a[a.length - 1][1]; for (let i = 1; i < a.length; i++) if (lf <= a[i][0]) { const [f0, x0] = a[i - 1], [f1, x1] = a[i]; dx = x0 + (x1 - x0) * Math.max(0, (lf - f0) / (f1 - f0)); break; } }
+    P.push({who: pe.who, p: [r.zone + dx, 0, pe.dz ?? 7.5], act: 'idle', expr: 'neutral', ...seq(lf, pe.acts as any), gaze: 'cam'} as PersonP);
+  }
   return P;
 };
+/** the first 0.4 s of a shot into another place keeps the people where the camera still is (the whip then carries the view across) */
+export const HOLD = 12;
+export const prevOf = (name: string) => names[names.indexOf(name) - 1];
 export function stage(f: number): Stage {
-  const s = shotAt(f);
-  const P = place(s.name, s.lf);
+  const s = shotAt(f), pv = prevOf(s.name);
+  const P = pv && s.lf < HOLD && SHOTS[pv].zone !== SHOTS[s.name].zone ? place(pv, SHOT_START[s.name] - SHOT_START[pv] + s.lf) : place(s.name, s.lf);
   autoGaze(P, []);
   return {people: P, carts: [], extra: [], cars: [], meters: [], things: {}, clock: 10, nStoryCars: 0};
 }
-void SHOT_START;
