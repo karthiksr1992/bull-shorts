@@ -20,7 +20,6 @@ const Fire: React.FC<{f: number}> = ({f}) => {
     [-0.22, 0.02, 0.2, 0.62, '#ff5a10', 0.18], [0.2, -0.02, 0.2, 0.7, '#ff5a10', -0.2], [0, 0.04, 0.27, 0.95, '#ff7a18', 0.04],
     [-0.1, 0.06, 0.16, 0.7, '#ffa42a', 0.1], [0.12, 0.05, 0.15, 0.6, '#ffa42a', -0.12], [0, 0.08, 0.11, 0.55, '#ffe27a', 0.02]];
   return (<group position={FIRE}>
-    <mesh geometry={sph} material={gm('#ff8a30', 0.22)} position={[0, 0.35, 0.1]} scale={[0.75, 0.6, 0.5]} />
     {tongues.map(([x, z, r, h, c, ln], i) => {
       const k = 0.8 + 0.32 * fl(0.55 + i * 0.13, i * 1.7), w = 0.9 + 0.2 * fl(0.8 + i * 0.1, i * 2.3);
       return <mesh key={i} geometry={cone} material={gm(c)} position={[x + 0.03 * Math.sin(f * 0.4 + i), h * k * 0.5, z]} scale={[r * w, h * k, r * w]} rotation={[0, 0, ln + 0.12 * Math.sin(f * 0.3 + i)]} />;
