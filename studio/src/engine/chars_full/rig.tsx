@@ -9,7 +9,7 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'reach' | 'grab';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -237,6 +237,11 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   },
   hold: (c) => { const p = idle(c), e = backOut(c.lf / 9); p.aR = blendArm(p.aR, [0.95, 0.95, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.hd = 0.04 + 0.01 * Math.sin(c.f * 0.12); p.look = 0.3; return p; },
   drop: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm([0.95, 0.95, 0.1], [1.1, 0.4, 0.1], e); p.hR = 'open'; p.aL = HIP_HAND; p.hd = 0.05; p.look = 0.6; return p; },
+  hammer: (c) => { const p = idle(c), s = 0.5 + 0.5 * Math.sin(c.f * 0.42), hit = Math.max(0, 1 - Math.abs(((c.f * 0.42) % (2 * Math.PI)) - 4.71) * 2.2);
+    p.aR = blendArm([0.95, 0.75, 0.1], [2.5, 0.3, 0], s); p.hR = 'fist'; p.aL = blendArm([0.7, 0.9, 0.1], [1.2, 0.8, 0.1], 1 - s); p.hL = 'fist';
+    p.lean = 0.05 + 0.06 * (1 - s); p.y = -0.012 * hit; p.sweat = 1; p.hd = 0.05 * (1 - s); return p; },
+  reach: (c) => { const p = idle(c), e = backOut(c.lf / 9); p.aR = blendArm(p.aR, [1.35, 0.45, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.lean = 0.04 * e; p.hd = 0.05; p.look = 0.5; return p; },
+  grab: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm(p.aR, [1.5, 0.35, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.lean = 0.07 * e; p.hd = 0.07; p.look = 0.4; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }

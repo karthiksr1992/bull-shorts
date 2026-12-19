@@ -8,3 +8,5 @@ export const DEPTH = {fill: 1.6, sun: 1.5, vig: 0.12};
 export const CAPTION_Y = 0.9;
 /** horizontal 16:9 video */
 export const ASPECT = 16 / 9;
+/** the main word of every caption phrase is yellow */
+export const CAPTION_HI = true;

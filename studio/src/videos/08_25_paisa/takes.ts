@@ -26,15 +26,15 @@ const PATS: Pat[] = [
 ];
 let pi = 0, last: Setup = OPEN[OPEN.length - 1].keys[OPEN[OPEN.length - 1].keys.length - 1];
 const take = (n: string, i: number): Take => {
-  const r = SHOTS[n], L = len(n), sub = [...new Set(r.people.map((p) => p.who as string))];
-  const many = sub.length >= 3, p = PATS[pi++ % PATS.length], sy = 0.12;
-  const size = (z: Size): Size => many ? 'FS' : z;
+  const r = SHOTS[n], L = len(n), sub = r.sub ?? [...new Set(r.people.map((p) => p.who as string))];
+  const many = sub.length >= 3 && !r.sub, p = PATS[pi++ % PATS.length], sy = 0.12, fix = r.size;
+  const size = (z: Size): Size => fix ?? (many ? 'FS' : z);
   const prev = names[i - 1], cross = SHOTS[prev].zone !== r.zone;
   const keys: Setup[] = [];
   const a = (at: number, o: Partial<Setup>) => K(at, sub, size(p.a[0]), p.a[1], p.a[2], p.a[3] + (many ? 4 : 0), {push: p.push, sy, ...o});
   if (cross) {
     keys.push({...last, at: R[n], move: undefined, lead: undefined, dur: undefined, settle: undefined});
-    keys.push(a(R[n] + 0.34, {move: 'whip', lead: 0.3, dur: 0.38, blur: 13, push: 1.0}));
+    keys.push(a(R[n] + 0.26, {move: 'whip', lead: 0.26, dur: 0.34, blur: 13, push: 1.0}));
   } else keys.push(a(R[n], {}));
   if (L >= 2.4) keys.push(K(R[n] + Math.max(0.9, L * 0.5), sub, size(p.b[0]), p.b[1], p.b[2], p.b[3] + (many ? 4 : 0), {move: p.mv, lead: 0.2, dur: Math.min(1.7, L * 0.42), push: p.push, sy}));
   last = keys[keys.length - 1];

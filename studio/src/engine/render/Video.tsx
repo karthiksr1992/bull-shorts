@@ -156,6 +156,9 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
 };
 
 // ---------- captions (matched to Ricks Clips: 1-3 words, lowercase, white heavy + black outline, ~74px@1080 ascender 54px, centre 70 % height, hard swap) ----------
+const STOPW = new Set('a an the and or to of in on at for with is was he she it his her him i you your my me that this they them we be as by but so not no from are were had has have do did will would can could just then than there its who what how why when if up out into over even only one'.split(' '));
+/** index of the one word of a caption chunk that carries the meaning (longest non-filler word, numbers win), -1 if none */
+const mainWord = (ws: string[]): number => { let bi = -1, bs = 0; ws.forEach((w, i) => { const c = w.replace(/[^a-z0-9']/gi, '').toLowerCase(); if (!c || STOPW.has(c)) return; const sc = c.length + (/\d/.test(c) ? 6 : 0); if (sc > bs) { bs = sc; bi = i; } }); return bi; };
 const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
   const t = f / 30; let ci = -1;
   for (let i = 0; i < CAPS.length; i++) if (WORDS[CAPS[i][0]][1] <= t) ci = i;
@@ -167,7 +170,7 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: height * ((STORY_LOOK as {CAPTION_Y?: number}).CAPTION_Y ?? 0.703), transform: 'translateY(-50%)', textAlign: 'center',
       fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 74 * k, lineHeight: 1.1, color: '#fff', letterSpacing: 0.5 * k,
-      WebkitTextStroke: `${11 * k}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${4 * k}px 0 rgba(0,0,0,.5)`, padding: `0 ${50 * k}px`}}>{txt}</div>
+      WebkitTextStroke: `${11 * k}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${4 * k}px 0 rgba(0,0,0,.5)`, padding: `0 ${50 * k}px`}}>{(STORY_LOOK as {CAPTION_HI?: boolean}).CAPTION_HI ? (() => { const ws = txt.split(' '), hi = mainWord(ws); return ws.map((w, i) => <React.Fragment key={i}>{i > 0 ? ' ' : ''}{i === hi ? <span style={{color: '#ffd21f'}}>{w}</span> : w}</React.Fragment>); })() : txt}</div>
   );
 };
 
