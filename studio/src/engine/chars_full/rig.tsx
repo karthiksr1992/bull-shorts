@@ -9,7 +9,7 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'hammerB' | 'reach' | 'grab' | 'cry' | 'toss' | 'catch';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'hammerB' | 'reach' | 'grab' | 'cry' | 'toss' | 'catch' | 'pocket' | 'pocketL' | 'give' | 'giveL' | 'take' | 'takeL';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -120,8 +120,17 @@ function walk(c: Ctx, amp = 1, pace = c.pace): Pose {
   p.tsy = 1 + 0.018 * Math.cos(2 * ph + 0.4);
   return p;
 }
-const hammerAct = (c: Ctx, ph0: number): Pose => { const p = idle(c), a = c.f * 0.42 + ph0, s = 0.5 + 0.5 * Math.sin(a), hit = Math.max(0, 1 - Math.abs((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - 4.71) * 2.2);
-  p.aR = blendArm([0.45, 0.5, 0.05], [2.45, 0.3, 0], s * s * (3 - 2 * s)); p.hR = 'fist'; p.aL = HIP_HAND; p.lean = 0.03 + 0.07 * (1 - s); p.y = -0.012 * hit; p.sweat = 1; p.hd = 0.05 * (1 - s); return p; };
+const hammerAct = (c: Ctx, ph0: number): Pose => { const p = idle(c), a = c.f * 0.42 + ph0, s = 0.5 + 0.5 * Math.sin(a), e = s * s * (3 - 2 * s), hit = Math.max(0, 1 - Math.abs((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - 4.71) * 2.2);
+  if (c.view === 'side') {   // two hands on the handle, body turned to the anvil: raise to head height, then drive down onto the work
+    const tx = 0.12 + 0.3 * (1 - e), ty = 0.4 + 0.42 * e;
+    p.aR = armIK(tx, ty, -1, 'side'); p.aL = armIK(tx - 0.03, ty - 0.02, -1, 'side');
+    p.lL = [0.07, -0.07, 0, 0]; p.lR = [-0.06, -0.05, 0, 0]; p.lean = 0.02 + 0.12 * (1 - e); p.y = -0.01 * hit; p.hd = 0.03 * (1 - e); p.look = 0.4;
+  } else { p.aR = blendArm([0.45, 0.5, 0.05], [2.45, 0.3, 0], e); p.aL = HIP_HAND; p.lean = 0.03 + 0.07 * (1 - s); p.y = -0.012 * hit; p.hd = 0.05 * (1 - s); }
+  p.hR = 'fist'; p.hL = 'fist'; p.sweat = 1; return p; };
+const pocketR = (c: Ctx): Pose => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm(p.aR, HIP_HAND, e); p.hR = 'fist'; p.look = 0.3; p.lean = 0.02 * e; return p; };
+const pocketL = (c: Ctx): Pose => { const p = idle(c), e = backOut(c.lf / 7); p.aL = blendArm(p.aL, HIP_HAND, e); p.hL = 'fist'; p.look = -0.3; p.lean = 0.02 * e; return p; };
+const handR = (c: Ctx, open: boolean): Pose => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [1.3, 0.45, 0.1], e); p.hR = open ? 'open' : 'fist'; p.aL = HIP_HAND; p.look = 0.35; p.hd = 0.04; return p; };
+const handL = (c: Ctx, open: boolean): Pose => { const p = idle(c), e = backOut(c.lf / 8); p.aL = blendArm(p.aL, [1.3, 0.45, 0.1], e); p.hL = open ? 'open' : 'fist'; p.aR = HIP_HAND; p.look = -0.35; p.hd = 0.04; return p; };
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
   walk: (c) => walk(c),
@@ -241,6 +250,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   drop: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm([0.95, 0.95, 0.1], [1.1, 0.4, 0.1], e); p.hR = 'open'; p.aL = HIP_HAND; p.hd = 0.05; p.look = 0.6; return p; },
   hammer: (c) => hammerAct(c, 0),
   hammerB: (c) => hammerAct(c, Math.PI),
+  pocket: pocketR, pocketL, give: (c) => handR(c, true), giveL: (c) => handL(c, true), take: (c) => handR(c, true), takeL: (c) => handL(c, true),
   reach: (c) => { const p = idle(c), e = backOut(c.lf / 9); p.aR = blendArm(p.aR, [1.35, 0.45, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.lean = 0.04 * e; p.hd = 0.05; p.look = 0.5; return p; },
   grab: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm(p.aR, [1.5, 0.35, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.lean = 0.07 * e; p.hd = 0.07; p.look = 0.4; return p; },
   cry: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.tear = 1; p.hd = 0.06 + 0.012 * Math.sin(c.f * 0.5); p.sh = 0.012 * Math.sin(c.f * 0.5); p.aR = blendArm(p.aR, [0.9, 1.35, 0.1], e * 0.5); p.hR = 'fist'; p.aL = HIP_HAND; p.look = 0.0; return p; },
