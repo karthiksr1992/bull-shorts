@@ -60,6 +60,21 @@ export const Hearth: React.FC<{x: number; f: number; fire?: boolean}> = ({x, f, 
   <B p={[4.0, 2.6, 5.66]} s={[0.12, 0.3, 0.08]} c="#5a3a24" /><mesh geometry={sph} material={gm('#ffd27a')} position={[4.0, 2.82, 5.7]} scale={[0.07, 0.1, 0.07]} />
   {/* rope cot on the left, shelf with pots on the right, grain sacks */}
   <Cot p={[-6.2, 0, 6.6]} />
+  <B p={[7.0, 1.7, 5.68]} s={[2.6, 0.08, 0.5]} c="#4a301e" /><B p={[7.0, 1.0, 5.68]} s={[2.6, 0.08, 0.5]} c="#4a301e" />
+  <Pot p={[6.2, 1.74, 5.7]} r={0.2} h={0.35} c="#a8552e" /><Pot p={[6.9, 1.74, 5.7]} r={0.16} h={0.3} c="#c47a3a" /><Pot p={[7.7, 1.74, 5.7]} r={0.2} h={0.35} c="#8f4a2a" />
+  <Pot p={[6.4, 1.04, 5.7]} r={0.22} h={0.3} c="#8f4a2a" /><Pot p={[7.4, 1.04, 5.7]} r={0.18} h={0.3} c="#a8552e" />
+  <B p={[4.6, 0.3, 6.2]} s={[0.8, 0.6, 0.6]} c="#c9b078" /><B p={[5.5, 0.28, 6.4]} s={[0.7, 0.56, 0.55]} c="#b89a60" />
+  {/* small window, night sky */}
+  <B p={[-2.5, 2.3, 5.63]} s={[1.0, 1.0, 0.06]} c="#1c2442" /><B p={[-2.5, 2.3, 5.68]} s={[0.07, 1.0, 0.04]} c="#3a2616" /><B p={[-2.5, 2.3, 5.68]} s={[1.0, 0.07, 0.04]} c="#3a2616" />
+  {/* clay stove (chulha): stone ring, ash bed, two logs */}
+  <mesh geometry={cyl} material={tm('#6b5a4c')} position={[1.5, 0.2, 6.3]} scale={[0.85, 0.4, 0.85]} castShadow />
+  <mesh geometry={cyl} material={tm('#3a2a20')} position={[1.5, 0.41, 6.3]} scale={[0.62, 0.02, 0.62]} />
+  <mesh geometry={cyl} material={tm('#4a301e')} position={[1.35, 0.5, 6.3]} scale={[0.07, 0.55, 0.07]} rotation={[0, 0, 1.2]} />
+  <mesh geometry={cyl} material={tm('#3a2616')} position={[1.65, 0.5, 6.3]} scale={[0.07, 0.55, 0.07]} rotation={[0, 0, -1.2]} />
+  {fire && <Fire f={f} />}
+  {/* oil lamp on the wall, pots, a mat */}
+  <B p={[-0.6, 2.6, 5.66]} s={[0.12, 0.3, 0.08]} c="#5a3a24" /><mesh geometry={sph} material={gm('#ffd27a')} position={[-0.6, 2.82, 5.7]} scale={[0.07, 0.1, 0.07]} />
+  <mesh geometry={sph} material={gm('#ffb44a', 0.25)} position={[-0.6, 2.82, 5.7]} scale={0.28} />
   <Pot p={[-3.6, 0, 6.2]} r={0.32} h={0.55} c="#a8552e" /><Pot p={[-3.1, 0, 6.6]} r={0.24} h={0.4} c="#c47a3a" /><Pot p={[3.6, 0, 6.3]} r={0.28} h={0.5} c="#8f4a2a" />
   <mesh geometry={cyl} material={tm('#c9a96a')} position={[-0.9, 0.01, 7.4]} scale={[1.8, 0.02, 1.0]} />
 </group>);

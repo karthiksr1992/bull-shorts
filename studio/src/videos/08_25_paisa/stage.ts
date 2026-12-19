@@ -18,7 +18,7 @@ const place = (name: string, lf: number): PersonP[] => {
   return P;
 };
 /** the first 0.4 s of a shot into another place keeps the people where the camera still is (the whip then carries the view across) */
-export const HOLD = 9;
+export const HOLD = 0;
 export const prevOf = (name: string) => names[names.indexOf(name) - 1];
 export function stage(f: number): Stage {
   const s = shotAt(f), pv = prevOf(s.name);
