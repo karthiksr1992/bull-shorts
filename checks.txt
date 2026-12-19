@@ -1,0 +1,7 @@
+
+> animated-shorts-kit@3.0.0 gates
+> tsx --tsconfig src/videos/$VIDEO/tsconfig.json src/engine/check/gates.ts
+
+warn   HEADROOM saved1        x  3  f268-272  father head top touches the frame top (y=0.97)
+
+GATES: PASS  hard=0  waived=0  warnings=3
