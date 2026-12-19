@@ -26,7 +26,7 @@ const Fire: React.FC<{f: number}> = ({f}) => {
     })}
     {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const ph = ((f * 0.02 + i * 0.37) % 1), x = 0.28 * Math.sin(i * 2.1 + f * 0.05);
       return <mesh key={'s' + i} geometry={sph} material={gm('#ffd070', 1 - ph)} position={[x, 0.4 + ph * 1.3, 0.05 * i - 0.1]} scale={0.022 * (1 - ph * 0.6)} />; })}
-    <pointLight position={[0, 0.7, 0.7]} intensity={11 + 5 * fl(0.7, 0.3)} distance={8} decay={1.5} color="#ff8a30" />
+    <pointLight position={[0, 0.7, 0.7]} intensity={4 + 2 * fl(0.7, 0.3)} distance={5} decay={1.5} color="#ff8a30" />
   </group>);
 };
 /** the 25 paisa coin: chunky so it reads in close-ups */
@@ -47,10 +47,10 @@ const Pot: React.FC<{p: V3; r: number; h: number; c: string}> = ({p, r, h, c}) =
 
 export const Hearth: React.FC<{x: number; f: number; fire?: boolean}> = ({x, f, fire = true}) => (<group position={[x, 0, 0]}>
   {/* mud floor, wide clay room with a dark roof (horizontal frame) */}
-  <B p={[0, -0.1, 14]} s={[70, 0.2, 40]} c="#8a6446" />
-  <B p={[0, 3.2, 5.5]} s={[22, 6.4, 0.2]} c="#c19a6e" /><B p={[0, 0.5, 5.62]} s={[22, 1.0, 0.06]} c="#9a7350" />
-  <B p={[-10.9, 3.0, 10.8]} s={[0.2, 6, 11]} c="#b08760" /><B p={[10.9, 3.0, 10.8]} s={[0.2, 6, 11]} c="#b08760" />
-  <B p={[0, 6.4, 11]} s={[22, 0.3, 12]} c="#5a3e2a" /><B p={[0, 3.55, 5.9]} s={[22, 0.22, 0.4]} c="#3a2616" />
+  <B p={[0, -0.1, 14]} s={[70, 0.2, 40]} c="#c8a678" />
+  <B p={[0, 3.2, 5.5]} s={[22, 6.4, 0.2]} c="#f0dcb4" /><B p={[0, 0.5, 5.62]} s={[22, 1.0, 0.06]} c="#c9a672" />
+  <B p={[-10.9, 3.0, 10.8]} s={[0.2, 6, 11]} c="#e2c898" /><B p={[10.9, 3.0, 10.8]} s={[0.2, 6, 11]} c="#e2c898" />
+  <B p={[0, 6.4, 11]} s={[22, 0.3, 12]} c="#a88458" /><B p={[0, 3.55, 5.9]} s={[22, 0.22, 0.4]} c="#3a2616" />
   {[-8, -4, 0, 4, 8].map((x) => <B key={x} p={[x, 4.0, 5.9]} s={[0.22, 0.9, 0.4]} c="#3a2616" />)}
   {[-8, -4, 0, 4, 8].map((x) => <B key={'r' + x} p={[x, 6.1, 11]} s={[0.25, 0.3, 11.5]} c="#3a2616" />)}
   <B p={[0, 0.1, 5.64]} s={[22, 0.16, 0.06]} c="#4a301e" />
