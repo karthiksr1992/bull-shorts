@@ -9,7 +9,7 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -235,6 +235,8 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.lookY = 0.015; p.look = 0.4; p.brow = 0.015; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 4) / 8));
     return p;
   },
+  hold: (c) => { const p = idle(c), e = backOut(c.lf / 9); p.aR = blendArm(p.aR, [0.95, 0.95, 0.1], e); p.hR = 'fist'; p.aL = HIP_HAND; p.hd = 0.04 + 0.01 * Math.sin(c.f * 0.12); p.look = 0.3; return p; },
+  drop: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm([0.95, 0.95, 0.1], [1.1, 0.4, 0.1], e); p.hR = 'open'; p.aL = HIP_HAND; p.hd = 0.05; p.look = 0.6; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }

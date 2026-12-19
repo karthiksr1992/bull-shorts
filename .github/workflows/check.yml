@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      VIDEO: 07_inflation
+      VIDEO: 08_25_paisa
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,8 +26,8 @@ jobs:
           exec > >(tee out/log.txt) 2>&1
           npm install
           npm run gates > out/checks.txt 2>&1 || echo "gates failed"
-          REMOTION_LOOK=lite npx remotion render src/index.ts Preview out/first10.mp4 --frames=0-299 --gl=swangle --timeout=240000 || true
-          test -f out/first10.mp4 && ffmpeg -v error -i out/first10.mp4 -vf "fps=2,scale=216:-1,tile=5x4" -frames:v 1 out/first10_sheet.jpg
+          REMOTION_LOOK=lite npx remotion render src/index.ts Preview out/first10.mp4 --frames=0-545 --gl=swangle --timeout=240000 || true
+          test -f out/first10.mp4 && ffmpeg -v error -i out/first10.mp4 -vf "fps=1.2,scale=216:-1,tile=5x4" -frames:v 1 out/first10_sheet.jpg
           REMOTION_LOOK=lite npx remotion render src/index.ts Preview out/sample.mp4 --scale=0.5 --every-nth-frame=12 --gl=swangle --timeout=240000 || true
           test -f out/sample.mp4 && ffmpeg -v error -i out/sample.mp4 -vf "scale=190:-1,tile=8x5" out/pages_%d.jpg
       - name: Save results to the checks branch
