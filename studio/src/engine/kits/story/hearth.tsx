@@ -30,24 +30,40 @@ const Fire: React.FC<{f: number}> = ({f}) => {
   </group>);
 };
 /** the 25 paisa coin: chunky so it reads in close-ups */
-export const Coin: React.FC<{p: V3; spin?: number; s?: number; lit?: number}> = ({p, spin = 0, s: s0 = 1, lit = 0}) => { const s = s0 * 1.6; return (
-  <group position={p} rotation={[Math.PI / 2 - 0.35, spin, 0.2]} scale={s}>
-    <mesh geometry={cyl} material={lit > 0 ? gm('#ffd9a0') : tm('#d4d8de')} scale={[0.075, 0.012, 0.075]} />
-    <mesh geometry={cyl} material={tm('#9aa1ab')} scale={[0.057, 0.0135, 0.057]} />
-  </group>
-); };
+export const Coin: React.FC<{p: V3; spin?: number; s?: number; lit?: number}> = ({p, spin = 0, s: s0 = 1, lit = 0}) => {
+  const s = s0 * 1.6, face = lit > 0 ? '#ffd9a8' : '#dfe3e9', ring = lit > 0 ? '#e0a060' : '#9aa1ab';
+  return (<group position={p} rotation={[0, 0.5 + spin, 0.15]} scale={s}>
+    <group rotation={[Math.PI / 2, 0, 0]}>
+      <mesh geometry={cyl} material={gm('#241726')} scale={[0.088, 0.016, 0.088]} />
+      <mesh geometry={cyl} material={gm(ring)} position={[0, 0.002, 0]} scale={[0.077, 0.0175, 0.077]} />
+      <mesh geometry={cyl} material={gm(face)} position={[0, 0.004, 0]} scale={[0.062, 0.019, 0.062]} />
+      <mesh geometry={cyl} material={gm(ring)} position={[0, 0.006, 0]} scale={[0.032, 0.02, 0.032]} />
+    </group>
+  </group>);
+};
 const Pot: React.FC<{p: V3; r: number; h: number; c: string}> = ({p, r, h, c}) => (<group position={p}>
   <mesh geometry={cyl} material={tm(c)} position={[0, h / 2, 0]} scale={[r, h, r]} castShadow /><mesh geometry={sph} material={tm(c)} position={[0, h, 0]} scale={[r * 0.8, r * 0.35, r * 0.8]} />
 </group>);
 
 export const Hearth: React.FC<{x: number; f: number; fire?: boolean}> = ({x, f, fire = true}) => (<group position={[x, 0, 0]}>
-  {/* mud floor, clay walls to a dark roof */}
-  <B p={[0, -0.1, 14]} s={[60, 0.2, 40]} c="#5a3e2a" />
-  <B p={[0, 3.2, 5.5]} s={[9, 6.4, 0.2]} c="#8a6446" /><B p={[0, 0.5, 5.62]} s={[9, 1.0, 0.06]} c="#6e4c34" />
-  <B p={[-4.4, 3.0, 7]} s={[0.2, 6, 5]} c="#7d593d" /><B p={[4.4, 3.0, 7]} s={[0.2, 6, 5]} c="#7d593d" />
-  <B p={[0, 6.4, 8]} s={[9, 0.3, 10]} c="#2e1d12" /><B p={[0, 3.55, 5.9]} s={[9, 0.22, 0.4]} c="#3a2616" />
-  <B p={[-3, 4.0, 5.9]} s={[0.22, 0.9, 0.4]} c="#3a2616" /><B p={[2.2, 4.0, 5.9]} s={[0.22, 0.9, 0.4]} c="#3a2616" />
-  <B p={[0, 0.1, 5.64]} s={[9, 0.16, 0.06]} c="#4a301e" />
+  {/* mud floor, wide clay room with a dark roof (horizontal frame) */}
+  <B p={[0, -0.1, 14]} s={[70, 0.2, 40]} c="#5a3e2a" />
+  <B p={[0, 3.2, 5.5]} s={[22, 6.4, 0.2]} c="#8a6446" /><B p={[0, 0.5, 5.62]} s={[22, 1.0, 0.06]} c="#6e4c34" />
+  <B p={[-10.9, 3.0, 10.8]} s={[0.2, 6, 11]} c="#7d593d" /><B p={[10.9, 3.0, 10.8]} s={[0.2, 6, 11]} c="#7d593d" />
+  <B p={[0, 6.4, 11]} s={[22, 0.3, 12]} c="#2e1d12" /><B p={[0, 3.55, 5.9]} s={[22, 0.22, 0.4]} c="#3a2616" />
+  {[-8, -4, 0, 4, 8].map((x) => <B key={x} p={[x, 4.0, 5.9]} s={[0.22, 0.9, 0.4]} c="#3a2616" />)}
+  {[-8, -4, 0, 4, 8].map((x) => <B key={'r' + x} p={[x, 6.1, 11]} s={[0.25, 0.3, 11.5]} c="#3a2616" />)}
+  <B p={[0, 0.1, 5.64]} s={[22, 0.16, 0.06]} c="#4a301e" />
+  {/* second window and a hanging lamp on the right */}
+  <B p={[6.0, 2.3, 5.63]} s={[1.0, 1.0, 0.06]} c="#1c2442" /><B p={[6.0, 2.3, 5.68]} s={[0.07, 1.0, 0.04]} c="#3a2616" /><B p={[6.0, 2.3, 5.68]} s={[1.0, 0.07, 0.04]} c="#3a2616" />
+  <B p={[4.0, 2.6, 5.66]} s={[0.12, 0.3, 0.08]} c="#5a3a24" /><mesh geometry={sph} material={gm('#ffd27a')} position={[4.0, 2.82, 5.7]} scale={[0.07, 0.1, 0.07]} />
+  {/* rope cot on the left, shelf with pots on the right, grain sacks */}
+  <B p={[-6.2, 0.42, 6.6]} s={[2.2, 0.08, 1.2]} c="#6a4a2e" /><B p={[-6.2, 0.46, 6.6]} s={[2.0, 0.04, 1.0]} c="#c9a96a" />
+  {[[-7.2, 6.1], [-5.2, 6.1], [-7.2, 7.1], [-5.2, 7.1]].map(([x, z], i) => <B key={'l' + i} p={[x, 0.2, z]} s={[0.1, 0.4, 0.1]} c="#4a301e" />)}
+  <B p={[7.0, 1.7, 5.68]} s={[2.6, 0.08, 0.5]} c="#4a301e" /><B p={[7.0, 1.0, 5.68]} s={[2.6, 0.08, 0.5]} c="#4a301e" />
+  <Pot p={[6.2, 1.74, 5.7]} r={0.2} h={0.35} c="#a8552e" /><Pot p={[6.9, 1.74, 5.7]} r={0.16} h={0.3} c="#c47a3a" /><Pot p={[7.7, 1.74, 5.7]} r={0.2} h={0.35} c="#8f4a2a" />
+  <Pot p={[6.4, 1.04, 5.7]} r={0.22} h={0.3} c="#8f4a2a" /><Pot p={[7.4, 1.04, 5.7]} r={0.18} h={0.3} c="#a8552e" />
+  <B p={[4.6, 0.3, 6.2]} s={[0.8, 0.6, 0.6]} c="#c9b078" /><B p={[5.5, 0.28, 6.4]} s={[0.7, 0.56, 0.55]} c="#b89a60" />
   {/* small window, night sky */}
   <B p={[-2.5, 2.3, 5.63]} s={[1.0, 1.0, 0.06]} c="#1c2442" /><B p={[-2.5, 2.3, 5.68]} s={[0.07, 1.0, 0.04]} c="#3a2616" /><B p={[-2.5, 2.3, 5.68]} s={[1.0, 0.07, 0.04]} c="#3a2616" />
   {/* clay stove (chulha): stone ring, ash bed, two logs */}

@@ -6,3 +6,5 @@ export const MOOD = (_f: number) => 0;
 /** dim room, strong vignette: the fire is the main light */
 export const DEPTH = {fill: 0.7, sun: 0.7, vig: 0.65};
 export const CAPTION_Y = 0.8;
+/** horizontal 16:9 video */
+export const ASPECT = 16 / 9;

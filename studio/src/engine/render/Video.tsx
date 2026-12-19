@@ -163,7 +163,7 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
   const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.6, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
   if (t > Math.min(end, next)) return null;
   const txt = WORDS.slice(a, b + 1).map((w) => w[0]).join(' ').replace(/["\u201d\u201c]/g, '').toLowerCase().replace(/\b(i|leo|mom)\b/g, (m) => m[0].toUpperCase() + m.slice(1));   // judge v2: names + I stay capitalised
-  const k = width / 1080;
+  const k = Math.min(width, height) / 1080;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: height * ((STORY_LOOK as {CAPTION_Y?: number}).CAPTION_Y ?? 0.703), transform: 'translateY(-50%)', textAlign: 'center',
       fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 74 * k, lineHeight: 1.1, color: '#fff', letterSpacing: 0.5 * k,

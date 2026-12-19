@@ -27,7 +27,7 @@ jobs:
           npm install
           npm run gates > out/checks.txt 2>&1 || echo "gates failed"
           REMOTION_LOOK=lite npx remotion render src/index.ts Preview out/first10.mp4 --frames=0-545 --gl=swangle --timeout=240000 || true
-          test -f out/first10.mp4 && ffmpeg -v error -i out/first10.mp4 -vf "fps=1.2,scale=216:-1,tile=5x4" -frames:v 1 out/first10_sheet.jpg
+          test -f out/first10.mp4 && ffmpeg -v error -i out/first10.mp4 -vf "fps=1.2,scale=320:-1,tile=4x5" -frames:v 1 out/first10_sheet.jpg
       - name: Save results to the checks branch
         if: always()
         working-directory: studio/out
