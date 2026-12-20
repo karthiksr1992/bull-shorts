@@ -2,6 +2,8 @@ name: join8
 on:
   push:
     branches: [join8]
+permissions:
+  contents: write
 jobs:
   join:
     runs-on: ubuntu-latest
