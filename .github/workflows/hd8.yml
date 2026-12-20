@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: which ffmpeg || { sudo apt-get update -o Acquire::Retries=5 || true; sudo apt-get install -y ffmpeg; }
       - working-directory: studio
         run: |
           npm install
@@ -65,7 +65,7 @@ jobs:
           path: gatesout
           name: gates
       - run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
+          which ffmpeg || { sudo apt-get update -o Acquire::Retries=5 || true; sudo apt-get install -y ffmpeg; }
           mkdir out
           for i in $(seq 0 39); do echo "file 'parts/part$i.mp4'"; done > list.txt
           ffmpeg -v error -f concat -safe 0 -i list.txt -i studio/public/voice08.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/BullStocks_25Paisa_HD_v1.mp4
