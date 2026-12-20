@@ -86,7 +86,7 @@ export const SHOTS: Record<string, Row> = {
   forgot: {zone: PZ2.hearth, people: [{"who": "son", "dx": -0.6, "acts": [[0, "idle", "proud"], [20, "hold", "proud"]]}], sub: ["hand:son", "son"], size: "FS"},
   inherit: {zone: PZ2.hearth, people: [{"who": "father", "dx": 0.3, "acts": [[0, "idle", "happy"], [40, "present", "happy"]]}, {"who": "son", "dx": -0.9, "acts": [[0, "idle", "proud"]]}]},
   respect: {zone: PZ2.hearth, people: [{"who": "son", "dx": -0.7, "acts": [[0, "idle", "neutral"], [20, "present", "neutral"]]}, {"who": "father", "dx": 0.7, "acts": [[0, "idle", "happy"]]}], sub: ["son", "father"], size: "FS"},
-  endcard: {zone: PZ2.hearth, people: [{"who": "father", "dx": -1.2, "acts": [[0, "wave", "happy"]]}, {"who": "son", "dx": 1.4, "acts": [[0, "wave", "happy"]]}], card: "end", sub: ["father", "son"], size: "FS"},
+  endcard: {zone: PZ2.hearth, people: [{"who": "father", "dx": -1.2, "acts": [[0, "wave", "happy"]]}, {"who": "son", "dx": 1.4, "acts": [[0, "wave", "happy"]]}], card: "end", sub: ["pos:0.1,1.5,7.0,2.5"], size: "FS"},
 };
 export const CARD_P: V3 = [-0.3, 2.0, 6.2];
 export const CARD_W = 1.5;

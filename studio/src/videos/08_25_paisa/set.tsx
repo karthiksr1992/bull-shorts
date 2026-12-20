@@ -14,9 +14,10 @@ type P = {d: null; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3
 type V3 = [number, number, number];
 const cl = (x: number) => Math.min(1, Math.max(0, x));
 const S = (t: number) => Math.round(t * 30);
-const hand = (st: Stage, who: string, f: number, cam: THREE.Vector3, side: 'handR' | 'handL' = 'handR'): V3 | null => {
+const hand = (st: Stage, who: string, f: number, cam: THREE.Vector3, side?: 'handR' | 'handL'): V3 | null => {
   const pe = st.people.find((p: PersonP) => p.who === who); if (!pe) return null;
-  const h = charPts(pe, f, cam)[side]; return [h.x, h.y, h.z + 0.07];
+  const sd = side ?? (String(pe.act).endsWith('L') ? 'handL' : 'handR');
+  const h = charPts(pe, f, cam)[sd]; return [h.x, h.y, h.z + 0.07];
 };
 /** who holds the coin when: hold / fly (holder to holder) / fall (holder's hand into the fire). seconds on the voice clock */
 type Seg = {k: 'hold' | 'fly' | 'fall'; a: number; b: number; who: string; to?: string};
@@ -59,7 +60,7 @@ export const SetBefore: React.FC<P> = ({f, st, cam}) => {
   for (const g of SEGS) {
     if (f < g.a || f >= g.b) continue;
     if (g.k === 'hold') { if (hammering(st, g.who)) continue; const p = hand(st, g.who, f, cam); if (p) coin = <Coin p={p} spin={0.2} />; }
-    else if (g.k === 'fly') { const p0 = hand(st, g.who, f, cam), p1 = hand(st, g.to!, f, cam); if (p0 && p1) { const t = (f - g.a) / (g.b - g.a), e = t; coin = <Coin p={[p0[0] + (p1[0] - p0[0]) * e, p0[1] + (p1[1] - p0[1]) * e + 0.55 * Math.sin(Math.PI * t), p0[2] + (p1[2] - p0[2]) * e]} spin={t * 16} />; } }
+    else if (g.k === 'fly') { const p0 = hand(st, g.who, f, cam), p1 = hand(st, g.to!, f, cam); if (p0 && p1) { const t = (f - g.a) / (g.b - g.a), e = t; coin = <Coin p={[p0[0] + (p1[0] - p0[0]) * e, p0[1] + (p1[1] - p0[1]) * e + 0.03 * Math.sin(Math.PI * t), p0[2] + (p1[2] - p0[2]) * e]} spin={0.2} />; } }
     else { const h0 = hand(stage(g.a), g.who, g.a, cam); if (h0) { const t = (f - g.a) / (g.b - g.a), e = t * t * 0.7 + t * 0.3, fx = FIRE[0] + PZ2.hearth;
       coin = <Coin p={[h0[0] + (fx - h0[0]) * e, h0[1] + (FIRE[1] + 0.25 - h0[1]) * e + 0.14 * Math.sin(Math.PI * Math.min(1, t * 1.6)) * (1 - t), h0[2] + (FIRE[2] - h0[2]) * e]} spin={t * 9} lit={t > 0.7 ? 1 : 0} s={1 - 0.3 * cl((t - 0.8) * 5)} />; } }
   }
