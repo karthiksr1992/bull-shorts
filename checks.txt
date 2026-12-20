@@ -1,0 +1,72 @@
+
+> animated-shorts-kit@3.0.0 gates
+> tsx --tsconfig src/videos/$VIDEO/tsconfig.json src/engine/check/gates.ts
+
+FAIL   CROP laugh0            x  5  f2356-2374  son top out (-0.72,1.02)
+FAIL   CROP laugh1            x  2  f2426-2428  son top out (-0.71,1.07)
+FAIL   FLOOR mom10            x 63  f3189-3251  mother sunk y=-0.05
+FAIL   FLOOR mom11            x 22  f3303-3324  mother sunk y=-0.05
+FAIL   FLOOR mom11~           x 51  f3252-3302  mother sunk y=-0.05
+FAIL   FLOOR mom20            x 60  f3325-3384  mother sunk y=-0.05
+FAIL   FLOOR mom21            x 21  f3436-3456  mother sunk y=-0.05
+FAIL   FLOOR mom21~           x 51  f3385-3435  mother sunk y=-0.05
+FAIL   FLOOR nomother0        x 37  f4168-4204  mother sunk y=-0.05
+FAIL   FLOOR parents0         x 64  f586-617  mother sunk y=-0.05
+FAIL   FLOOR parents1         x 24  f650-661  mother sunk y=-0.05
+FAIL   FLOOR parents1~        x 64  f618-649  mother sunk y=-0.05
+FAIL   FLOOR poor0            x112  f530-585  kid sunk y=-0.05
+FAIL   FLOOR secret0          x 76  f2840-2877  mother sunk y=-0.05
+FAIL   FLOOR secret1          x 26  f2914-2926  mother sunk y=-0.05
+FAIL   FLOOR secret1~         x 72  f2878-2913  mother sunk y=-0.05
+FAIL   FLOOR stopped0         x 72  f3117-3188  mother sunk y=-0.05
+warn   EDGE fire0             x  8  f4854-4868  rancher face cut by the frame edge
+warn   EDGE silent0           x 38  f6714-6788  father face cut by the frame edge
+warn   EDGE silent1           x 18  f6842-6876  father face cut by the frame edge
+warn   EDGE smile0            x 34  f6058-6124  son face cut by the frame edge
+warn   HEADROOM alone0        x  2  f4348-4350  son head top touches the frame top (y=0.95)
+warn   HEADROOM alone1        x  1  f4428-4428  son head top touches the frame top (y=0.95)
+warn   HEADROOM blister0      x  8  f5872-5878  son head top touches the frame top (y=0.95)
+warn   HEADROOM broke0        x  3  f2834-2838  son head top touches the frame top (y=0.95)
+warn   HEADROOM e10           x 12  f6188-6212  father head top touches the frame top (y=0.96)
+warn   HEADROOM e11           x 20  f6286-6312  father head top touches the frame top (y=0.95)
+warn   HEADROOM e30           x  5  f6506-6514  son head top touches the frame top (y=0.95)
+warn   HEADROOM e31           x  5  f6594-6602  father head top touches the frame top (y=0.95)
+warn   HEADROOM e40           x  1  f6648-6648  father head top touches the frame top (y=0.95)
+warn   HEADROOM e41           x  4  f6706-6712  son head top touches the frame top (y=0.95)
+warn   HEADROOM forgot0       x  2  f7466-7468  son head top touches the frame top (y=0.95)
+warn   HEADROOM forgot1       x  3  f7516-7520  son head top touches the frame top (y=0.95)
+warn   HEADROOM give20        x  3  f2970-2974  father head top touches the frame top (y=0.95)
+warn   HEADROOM give21        x  5  f3026-3034  son head top touches the frame top (y=0.95)
+warn   HEADROOM grew0         x  1  f1520-1520  son head top touches the frame top (y=0.95)
+warn   HEADROOM inherit0      x 11  f7566-7594  father head top touches the frame top (y=0.95)
+warn   HEADROOM inherit1      x 11  f7660-7680  son head top touches the frame top (y=0.95)
+warn   HEADROOM laugh0        x  2  f2340-2342  son head top touches the frame top (y=0.96)
+warn   HEADROOM look0         x  4  f5982-5988  son head top touches the frame top (y=0.95)
+warn   HEADROOM look1         x  2  f6050-6052  father head top touches the frame top (y=0.95)
+warn   HEADROOM love0         x 14  f1228-1254  youngwoman head top touches the frame top (y=0.95)
+warn   HEADROOM love1         x 13  f1334-1358  young head top touches the frame top (y=0.95)
+warn   HEADROOM married0      x  2  f1100-1102  young head top touches the frame top (y=0.96)
+warn   HEADROOM married1      x  3  f1156-1160  youngwoman head top touches the frame top (y=0.95)
+warn   HEADROOM mindset0      x  2  f7140-7142  son head top touches the frame top (y=0.95)
+warn   HEADROOM mindset1      x  3  f7190-7194  father head top touches the frame top (y=0.95)
+warn   HEADROOM mom21         x  5  f3448-3456  son head top touches the frame top (y=0.95)
+warn   HEADROOM moral20       x  5  f7020-7028  son head top touches the frame top (y=0.95)
+warn   HEADROOM moral21       x  6  f7096-7106  father head top touches the frame top (y=0.95)
+warn   HEADROOM noday0        x  2  f4094-4096  son head top touches the frame top (y=0.95)
+warn   HEADROOM noday1        x  2  f4164-4166  son head top touches the frame top (y=0.95)
+warn   HEADROOM nofriends0    x  1  f4238-4238  friend head top touches the frame top (y=0.95)
+warn   HEADROOM nostop0       x  4  f5190-5196  rancher head top touches the frame top (y=0.95)
+warn   HEADROOM reach0        x  5  f5622-5630  son head top touches the frame top (y=0.95)
+warn   HEADROOM reach1        x  5  f5704-5712  father head top touches the frame top (y=0.95)
+warn   HEADROOM saved1        x  3  f268-272  father head top touches the frame top (y=0.99)
+warn   HEADROOM silent0       x  1  f6788-6788  son head top touches the frame top (y=0.96)
+warn   HEADROOM silent1       x  4  f6864-6876  son head top touches the frame top (y=0.95)
+warn   HEADROOM success0      x  3  f7370-7374  son head top touches the frame top (y=0.96)
+warn   HEADROOM success1      x  4  f7422-7428  father head top touches the frame top (y=0.95)
+warn   HEADROOM watched0      x  4  f2710-2716  son head top touches the frame top (y=0.95)
+warn   HEADROOM watched1      x  3  f2778-2782  father head top touches the frame top (y=0.95)
+warn   HEADROOM yell0         x  4  f5766-5772  son head top touches the frame top (y=0.95)
+warn   HEADROOM yell1         x  4  f5838-5844  father head top touches the frame top (y=0.95)
+warn   SIZE hold0             x 19  f5312-5348  subject box only 0%x0% of frame
+
+GATES: FAIL  hard=822  waived=0  warnings=324
