@@ -26,6 +26,8 @@ jobs:
           for i in $(seq 0 39); do echo "file 'parts/part$i.mp4'"; done > list.txt
           $FF -v error -f concat -safe 0 -i list.txt -i studio/public/voice08.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/BullStocks_25Paisa_HD_v1.mp4
           $FF -v error -ss 30 -i out/BullStocks_25Paisa_HD_v1.mp4 -frames:v 1 out/check.jpg
+          $FF -v error -i out/BullStocks_25Paisa_HD_v1.mp4 -c copy -f segment -segment_times 100,190 -reset_timestamps 1 out/seg%d.mp4
+          rm out/BullStocks_25Paisa_HD_v1.mp4
           cd out
           git init -q -b hd8-out
           git config user.name render-bot
