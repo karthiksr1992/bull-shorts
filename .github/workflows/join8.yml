@@ -1,0 +1,33 @@
+name: join8
+on:
+  push:
+    branches: [join8]
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm i --prefix /tmp/ff ffmpeg-static && echo "FF=$(node -p "require('/tmp/ff/node_modules/ffmpeg-static')")" >> $GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: part*
+          merge-multiple: true
+          run-id: 50598457507
+          github-token: ${{ github.token }}
+      - run: |
+          ls parts | head -3
+          mkdir out
+          for i in $(seq 0 39); do echo "file 'parts/part$i.mp4'"; done > list.txt
+          $FF -v error -f concat -safe 0 -i list.txt -i studio/public/voice08.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/BullStocks_25Paisa_HD_v1.mp4
+          $FF -v error -ss 30 -i out/BullStocks_25Paisa_HD_v1.mp4 -frames:v 1 out/check.jpg
+          cd out
+          git init -q -b hd8-out
+          git config user.name render-bot
+          git config user.email render-bot@users.noreply.github.com
+          git add .
+          git commit -qm hd
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hd8-out
