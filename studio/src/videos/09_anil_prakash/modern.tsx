@@ -53,7 +53,7 @@ const Bldg: React.FC<{p: V3; w: number; h: number; c: string}> = ({p, w, h, c}) 
     <B key={r + '-' + k} p={[(k - (a.length - 1) / 2) * 0.9, 0.8 + r * 1.2, 0.62]} s={[0.5, 0.6, 0.04]} c={(r * 3 + k) % 4 === 0 ? '#ffe9a8' : '#bfe0f5'} />)))}
 </group>);
 const Room: React.FC<{wall: string; trim: string; floor: string; w?: number}> = ({wall, trim, floor, w = 34}) => (<group>
-  <B p={[0, -0.1, 11]} s={[w + 8, 0.2, 14]} c={floor} />
+  <B p={[0, -0.1, 11]} s={[w + 4, 0.2, 14]} c={floor} />
   <B p={[0, 2.2, 5.5]} s={[w, 4.4, 0.2]} c={wall} /><B p={[0, 0.12, 5.62]} s={[w, 0.24, 0.06]} c={trim} />
   <B p={[-w / 2, 2.2, 10.8]} s={[0.2, 4.4, 11]} c={wall} /><B p={[w / 2, 2.2, 10.8]} s={[0.2, 4.4, 11]} c={wall} />
   <B p={[0, 4.5, 11]} s={[w, 0.3, 12]} c="#f2f2ee" />
@@ -153,10 +153,10 @@ export const Bank: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}
 
 /** the city street: tower blocks, MALL front with a mobile shop, cars, trees, lamps, zebra crossing */
 export const City: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}>
-  <B p={[0, -0.1, 11]} s={[80, 0.2, 14]} c="#555a63" /><B p={[0, 0.0, 6.2]} s={[80, 0.22, 2.4]} c="#b3ad9f" />
+  <B p={[0, -0.1, 11]} s={[40, 0.2, 14]} c="#555a63" /><B p={[0, 0.0, 6.2]} s={[40, 0.22, 2.4]} c="#b3ad9f" />
   {[-10, -8, -6, 6, 8, 10].map((z) => null)}
   {[-3, -1.8, -0.6, 0.6, 1.8, 3].map((cx) => <B key={cx} p={[cx + 4, 0.02, 9.6]} s={[0.7, 0.03, 2.4]} c="#f2f2f2" />)}
-  <B p={[0, 9, 3.6]} s={[90, 24, 0.2]} c="#7fbfe6" />
+  <B p={[0, 9, 3.6]} s={[40, 24, 0.2]} c="#7fbfe6" />
   <Bldg p={[-14, 0, 4.8]} w={4} h={9} c="#d4a27a" /><Bldg p={[-9, 0, 4.8]} w={3.2} h={7} c="#8fa8c8" /><Bldg p={[14, 0, 4.8]} w={4.4} h={10} c="#c88a8a" /><Bldg p={[9, 0, 4.8]} w={3.4} h={8} c="#9ab89a" />
   <B p={[-1.0, 2.0, 5.55]} s={[12, 4.0, 0.2]} c="#c9b48c" /><B p={[-3.0, 1.2, 5.7]} s={[3.6, 1.8, 0.06]} c="#5da3d1" /><B p={[1.5, 1.2, 5.7]} s={[3.6, 1.8, 0.06]} c="#5da3d1" />
   <Sign p={[-1.0, 3.5, 5.72]} w={3.6} txt="CITY MALL" bg="#d8472e" fg="#ffe08a" />
@@ -168,10 +168,10 @@ export const City: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}
 
 /** open road: long asphalt road, hills, trees, sky, a roadside board - for the new bike */
 export const Road: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}>
-  <B p={[0, -0.1, 11]} s={[90, 0.2, 14]} c="#7fbf6a" /><B p={[0, 0.0, 9.0]} s={[90, 0.06, 3.6]} c="#4a4d55" />
-  {Array.from({length: 18}).map((_, i) => <B key={i} p={[-20 + i * 2.4, 0.04, 9.0]} s={[1.1, 0.02, 0.1]} c="#f4d04a" />)}
-  <B p={[0, 0.0, 7.0]} s={[90, 0.05, 0.4]} c="#d8d2c0" />
-  <B p={[0, 9, 3.6]} s={[90, 24, 0.2]} c="#8fcdf2" />
+  <B p={[0, -0.1, 11]} s={[40, 0.2, 14]} c="#7fbf6a" /><B p={[0, 0.0, 9.0]} s={[40, 0.06, 3.6]} c="#4a4d55" />
+  {Array.from({length: 16}).map((_, i) => <B key={i} p={[-18 + i * 2.4, 0.04, 9.0]} s={[1.1, 0.02, 0.1]} c="#f4d04a" />)}
+  <B p={[0, 0.0, 7.0]} s={[40, 0.05, 0.4]} c="#d8d2c0" />
+  <B p={[0, 9, 3.6]} s={[40, 24, 0.2]} c="#8fcdf2" />
   <Ball p={[-12, 0.2, 4.6]} s={[7, 3.6, 2.0]} c="#6fae6a" /><Ball p={[-2, 0.2, 4.4]} s={[9, 5.0, 2.0]} c="#5e9e62" /><Ball p={[11, 0.2, 4.6]} s={[8, 3.2, 2.0]} c="#78b872" />
   <Ball p={[-6, 5.2, 4.0]} s={[1.4, 0.5, 0.2]} c="#ffffff" /><Ball p={[-5, 5.0, 4.0]} s={[1.0, 0.4, 0.2]} c="#ffffff" /><Ball p={[5, 4.2, 4.0]} s={[1.6, 0.5, 0.2]} c="#ffffff" /><Ball p={[6.2, 4.0, 4.0]} s={[0.9, 0.4, 0.2]} c="#ffffff" />
   <Ball p={[8, 6.2, 3.9]} s={[0.6, 0.6, 0.03]} c="#fff0b0" />
@@ -181,8 +181,8 @@ export const Road: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}
 
 /** the park at evening: grass, trees, a bench, a lamp, a warm sky */
 export const Park: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}>
-  <B p={[0, -0.1, 11]} s={[80, 0.2, 14]} c="#7fbf6a" /><B p={[0, 0.0, 8.6]} s={[80, 0.04, 2.2]} c="#d8c9a0" />
-  <B p={[0, 9, 3.6]} s={[90, 24, 0.2]} c="#f7c28a" /><B p={[0, 3.0, 3.8]} s={[90, 6.0, 0.2]} c="#e89a7a" />
+  <B p={[0, -0.1, 11]} s={[40, 0.2, 14]} c="#7fbf6a" /><B p={[0, 0.0, 8.6]} s={[40, 0.04, 2.2]} c="#d8c9a0" />
+  <B p={[0, 9, 3.6]} s={[40, 24, 0.2]} c="#f7c28a" /><B p={[0, 3.0, 3.8]} s={[40, 6.0, 0.2]} c="#e89a7a" />
   <Bldg p={[-9, 0, 4.8]} w={3} h={5} c="#b9a8c8" /><Bldg p={[10, 0, 4.8]} w={3.4} h={6} c="#b8b0a0" />
   <Ball p={[3.0, 3.6, 4.0]} s={[0.9, 0.9, 0.05]} c="#fff0b0" />
   <Tree p={[-5, 0, 6.2]} s={1.3} /><Tree p={[7.0, 0, 6.0]} s={1.2} c="#3f8f4f" /><Tree p={[-10, 0, 6.4]} s={1.1} />
