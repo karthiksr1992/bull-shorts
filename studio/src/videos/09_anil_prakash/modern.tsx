@@ -75,7 +75,7 @@ export const Office: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0
   <Cy p={[8.2, 0, 6.0]} r={0.3} h={1.1} c="#dfe7ee" /><Cy p={[8.2, 1.1, 6.0]} r={0.26} h={0.45} c="#7fc4ee" />
   <mesh geometry={cyl} material={tm('#ffffff')} position={[-8.6, 4.2, 5.66]} rotation={[Math.PI / 2, 0, 0]} scale={[0.45, 0.06, 0.45]} />
   <B p={[-8.6, 4.2, 5.7]} s={[0.04, 0.3, 0.02]} c="#222" /><B p={[-8.5, 4.15, 5.7]} s={[0.22, 0.04, 0.02]} c="#222" />
-  <B p={[0, 0.3, 7.5]} s={[3.0, 0.02, 2.0]} c="#6f7a8c" />
+  <B p={[0, 0.015, 7.5]} s={[3.0, 0.03, 2.0]} c="#6f7a8c" />
 </group>);
 
 /** the bank: marble floor, teal wall, counter with glass, big house sign, file stacks, plant */
