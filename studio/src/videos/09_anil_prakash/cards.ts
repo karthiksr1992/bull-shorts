@@ -7,8 +7,8 @@ export type Act = [number, string, string][];
 export type Pe = {who: Who; dx: number; dz?: number; dy?: number; view?: 'side'; dir?: 1 | -1; acts: Act; path?: [number, number][]};
 export type Row = {zone: number; people: Pe[]; card?: string; sub?: string[]; size?: Size};
 export const SHOTS: Record<string, Row> = {
-  hookA: {zone: PZ2.hearth, people: [{"who": "arjun", "dx": 0.0, "acts": [[0, "idle", "happy"], [10, "cheer", "happy"]]}], sub: ["arjun"], size: "FS"},
-  hookB: {zone: PZ2.hut, people: [{"who": "friend", "dx": 0.0, "acts": [[0, "idle", "sad"], [24, "shrug", "sad"]]}], sub: ["friend"], size: "FS"},
+  hookA: {zone: PZ2.hearth, people: [{"who": "arjun", "dx": 0.0, "acts": [[0, "idle", "happy"], [10, "cheer", "happy"]]}], sub: ["arjun"], size: "WS"},
+  hookB: {zone: PZ2.hut, people: [{"who": "friend", "dx": 0.0, "acts": [[0, "idle", "sad"], [24, "shrug", "sad"]]}], sub: ["friend"], size: "WS"},
   why: {zone: PZ2.street, people: [{"who": "friend", "dx": -0.8, "acts": [[0, "idle", "worried"], [12, "think", "worried"]]}, {"who": "arjun", "dx": 0.8, "acts": [[0, "idle", "worried"], [12, "shrug", "worried"]]}]},
   intro: {zone: PZ2.street, people: [{"who": "friend", "dx": -0.8, "acts": [[0, "idle", "happy"], [30, "wave", "happy"]]}, {"who": "arjun", "dx": 0.8, "acts": [[0, "idle", "happy"], [40, "present", "happy"]]}]},
   anil: {zone: PZ2.hut, people: [{"who": "friend", "dx": 0.0, "acts": [[0, "idle", "happy"], [18, "present", "happy"], [70, "shrug", "happy"]]}]},
