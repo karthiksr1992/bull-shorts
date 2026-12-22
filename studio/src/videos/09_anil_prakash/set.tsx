@@ -1,8 +1,9 @@
 import React from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
-import {Hearth, useCard} from '../../engine/kits/story/hearth';
-import {Hut, Study, Yard, Street, Forge, Ground, PZ2} from '../../engine/kits/story/places';
+import {useCard} from '../../engine/kits/story/hearth';
+import {Ground} from '../../engine/kits/story/places';
+import {RentFlat, OwnHome, Office, Bank, City, Park, PZ9} from './modern';
 import {charPts} from '../../engine/camera/camera';
 import type {PersonP} from '../../engine/chars/rig';
 import {shotAt, type Stage} from './stage';
@@ -32,7 +33,7 @@ export const SetBefore: React.FC<P> = ({f, st, cam}) => {
   if (nm === 'his') { const p = hand(st, 'arjun', f, cam); if (p) prop = <Keys p={p} />; }
   return (<group>
     <Ground />
-    <Hearth x={PZ2.hearth} f={f} /><Hut x={PZ2.hut} /><Study x={PZ2.study} /><Yard x={PZ2.yard} /><Street x={PZ2.street} /><Forge x={PZ2.forge} f={f} />
+    <RentFlat x={PZ9.rent} /><OwnHome x={PZ9.home} /><Office x={PZ9.office} /><Bank x={PZ9.bank} /><City x={PZ9.city} /><Park x={PZ9.park} />
     {prop}
     {card && <mesh position={CARD_P} scale={[CARD_W, CARD_W * 1.25, 1]} material={card}><planeGeometry args={[1, 1]} /></mesh>}
   </group>);
