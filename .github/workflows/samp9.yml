@@ -1,0 +1,27 @@
+name: Sample 09
+on:
+  push:
+    branches: [samp9]
+permissions:
+  contents: write
+env:
+  VIDEO: 09_anil_prakash
+  REMOTION_LOOK: lite
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: studio
+        run: |
+          npm install
+          npx remotion render src/index.ts Preview s.mp4 --frames=0-299 --muted --crf=22 --gl=swangle --timeout=240000
+      - run: npm i --prefix /tmp/ff ffmpeg-static && echo "FF=$(node -p "require('/tmp/ff/node_modules/ffmpeg-static')")" >> $GITHUB_ENV
+      - run: |
+          mkdir out
+          $FF -v error -i studio/s.mp4 -i studio/public/voice09.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -t 10 -movflags +faststart out/sample.mp4
+          cd out && git init -q -b samp9-out && git config user.name bot && git config user.email bot@users.noreply.github.com && git add . && git commit -qm sample && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" samp9-out
