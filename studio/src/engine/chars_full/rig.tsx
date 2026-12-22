@@ -9,7 +9,7 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'hammerB' | 'reach' | 'grab' | 'cry' | 'toss' | 'catch' | 'pocket' | 'pocketL' | 'give' | 'giveL' | 'take' | 'takeL' | 'hugL' | 'hugKid' | 'shakeL' | 'shakeR' | 'shoulderR' | 'tellL';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'hammerB' | 'reach' | 'grab' | 'cry' | 'toss' | 'catch' | 'pocket' | 'pocketL' | 'give' | 'giveL' | 'take' | 'takeL' | 'hugL' | 'hugKid' | 'shakeL' | 'shakeR' | 'shoulderR' | 'tellL' | 'walkS' | 'shakeS' | 'hugA' | 'hugK' | 'shoulderS';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -25,6 +25,8 @@ export type PersonP = {
   /** FACES: gaze target - a world point (scene partner's position / prop) or 'cam' (addressing the viewer). Drives pupils, a 3/4 face
    *  turn (features slide 10-20 % HW toward it) and a head roll. Explicit `look` / `turn` still win. */
   gaze?: V3 | 'cam';
+  /** extra depth of the near arm (a hug: the arm goes over the other person) */
+  az?: number;
 };
 /** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
 export function seq(lf: number, list: [number, ActName, Expr?][], fade = 6): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
@@ -131,8 +133,51 @@ const pocketR = (c: Ctx): Pose => { const p = idle(c), e = backOut(c.lf / 7); p.
 const pocketL = (c: Ctx): Pose => { const p = idle(c), e = backOut(c.lf / 7); p.aL = blendArm(p.aL, HIP_HAND, e); p.hL = 'fist'; p.look = -0.3; p.lean = 0.02 * e; return p; };
 const handR = (c: Ctx, open: boolean): Pose => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [1.3, 0.45, 0.1], e); p.hR = open ? 'open' : 'fist'; p.aL = HIP_HAND; p.look = 0.35; p.hd = 0.04; return p; };
 const handL = (c: Ctx, open: boolean): Pose => { const p = idle(c), e = backOut(c.lf / 8); p.aL = blendArm(p.aL, [1.3, 0.45, 0.1], e); p.hL = open ? 'open' : 'fist'; p.aR = HIP_HAND; p.look = -0.35; p.hd = 0.04; return p; };
+
+// ---------- story 09 acts: side-view walk with planted feet, face-to-face handshake, crouching hug, hand on shoulder ----------
+const dropL = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
+/** side view: hand target (fx forward of the hips, fy above the ground, character units) -> arm angles, torso lean included */
+function reachS(p: Pose, fx: number, fy: number, bend: 1 | -1 = -1): Arm {
+  const hy = Math.max(dropL(p.lL), dropL(p.lR)) + p.y, tr = -p.lean + p.tilt;
+  const wx = fx - p.x, wy = fy - hy, ca = Math.cos(-tr), sa = Math.sin(-tr);
+  const [a, b] = ik(wx * ca - wy * sa, wx * sa + wy * ca, 0.02, SK.SY * p.tsy + p.sh, SK.UA, SK.FA, bend); return [a, b, 0];
+}
+/** the walk cycle: stance foot travels back at exactly 2*A*F/B per second (character units), so a path of that speed has no foot slide */
+export const WALK_S = {F: 1.5, B: 0.62, A: 0.16};
+const walkSide = (c: Ctx): Pose => {
+  const p = idle(c), {F, B, A} = WALK_S, H0 = 0.29, lift = 0.075, ph = F * c.t + c.s * 0.37;
+  const fr = (x: number) => x - Math.floor(x), uA = fr(ph), uB = fr(ph + 0.5);
+  const bob = (u: number) => (u < B ? Math.sin(Math.PI * u / B) : 0);
+  const Hh = H0 + 0.02 * Math.max(bob(uA), bob(uB));
+  const foot = (u: number): [number, number] => u < B ? [A - 2 * A * (u / B), Hh] : (() => { const w = (u - B) / (1 - B), e = w * w * (3 - 2 * w); return [-A + 2 * A * e, Hh - lift * Math.sin(Math.PI * w)]; })();
+  const leg = (u: number): Leg => { const [x, d] = foot(u), [th, kn] = ik(x, -d, 0, 0, SK.T, SK.S, 1); return [th, kn, 0, 0]; };
+  p.lR = leg(uA); p.lL = leg(uB); p.look = 0.3;
+  const xR = foot(uA)[0] / A, xL = foot(uB)[0] / A;
+  p.aR = [-0.5 * xR, 0.24 + 0.2 * pos(xR), 0]; p.aL = [-0.5 * xL, 0.24 + 0.2 * pos(xL), 0];
+  p.lean = 0.05; p.hd = -0.03 * Math.sin(4 * Math.PI * ph); p.hy = 0.004 * Math.cos(4 * Math.PI * ph);
+  p.tsy = 1 + 0.01 * Math.cos(4 * Math.PI * ph);
+  return p;
+};
+const shakeSide = (c: Ctx): Pose => { const p = idle(c), e = backOut(c.lf / 8), w = 0.03 * Math.sin(c.f * 0.55); p.lean = 0.03 * e; p.look = 0.5; p.hd = 0.03;
+  p.aR = blendArm(p.aR, reachS(p, 0.37, 0.24 + w), e); p.hR = 'open'; return p; };
+const hugSide = (c: Ctx, kid: boolean): Pose => {
+  const p = idle(c), e = sm(c.lf / 16), e2 = backOut(c.lf / 12);
+  if (!kid) {   // Anil: drops into a squat, arm over the child's back
+    const sq: Leg = [1.2, -2.1, 0, 0], sq2: Leg = [1.15, -2.05, 0, 0];
+    p.lL = [lerp(p.lL[0], sq[0], e), lerp(p.lL[1], sq[1], e), 0, 0]; p.lR = [lerp(p.lR[0], sq2[0], e), lerp(p.lR[1], sq2[1], e), 0, 0];
+    p.lean = 0.1 * e; p.look = 0.6; p.hd = 0.18 * e;
+    p.aR = blendArm(p.aR, reachS(p, 0.44, 0.5), e2); p.aL = blendArm(p.aL, reachS(p, 0.46, 0.45), e2); p.hR = 'open'; p.hL = 'open';
+  } else {      // child: leans in, hand on his chest
+    p.lean = 0.07 * e; p.look = 0.6; p.hd = 0.08 * e;
+    p.aR = blendArm(p.aR, reachS(p, 0.37, 0.86), e2); p.aL = blendArm(p.aL, reachS(p, 0.34, 0.8), e2); p.hR = 'open'; p.hL = 'open';
+  }
+  return p;
+};
+const shoulderSide = (c: Ctx): Pose => { const p = idle(c), e = backOut(c.lf / 10); p.lean = 0.04 * e; p.look = 0.5; p.hd = 0.04;
+  p.aR = blendArm(p.aR, reachS(p, 0.34, 0.8), e); p.hR = 'open'; return p; };
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
+  walkS: walkSide, shakeS: shakeSide, hugA: (c) => hugSide(c, false), hugK: (c) => hugSide(c, true), shoulderS: shoulderSide,
   walk: (c) => walk(c),
   pull: (c) => { const p = walk(c); if (c.view !== 'side') { p.aR = [0.42, -0.08, 0]; p.hR = 'fist'; } else p.aL = [-0.7, 0.1, 0]; return p; },
   talk: (c) => {
@@ -454,7 +499,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
             <Part p={bodyTex(c.who, view)} z={Z.body} sy={p.tsy} />
             {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false)}
-            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket)}
+            {arm(p.aR, 1, shx[1], Z.aR + (c.az ?? 0), false, p.stR, p.hR, !!c.basket)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
                 <Part p={headTex(c.who, view)} />

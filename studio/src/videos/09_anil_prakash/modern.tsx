@@ -171,12 +171,15 @@ export const Road: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}
   <B p={[0, -0.1, 11]} s={[40, 0.2, 14]} c="#7fbf6a" /><B p={[0, 0.0, 9.0]} s={[40, 0.06, 3.6]} c="#4a4d55" />
   {Array.from({length: 16}).map((_, i) => <B key={i} p={[-18 + i * 2.4, 0.04, 9.0]} s={[1.1, 0.02, 0.1]} c="#f4d04a" />)}
   <B p={[0, 0.0, 7.0]} s={[40, 0.05, 0.4]} c="#d8d2c0" />
-  <B p={[0, 9, 3.6]} s={[40, 24, 0.2]} c="#8fcdf2" />
-  <Ball p={[-12, 0.2, 4.6]} s={[7, 3.6, 2.0]} c="#6fae6a" /><Ball p={[-2, 0.2, 4.4]} s={[9, 5.0, 2.0]} c="#5e9e62" /><Ball p={[11, 0.2, 4.6]} s={[8, 3.2, 2.0]} c="#78b872" />
-  <Ball p={[-6, 5.2, 4.0]} s={[1.4, 0.5, 0.2]} c="#ffffff" /><Ball p={[-5, 5.0, 4.0]} s={[1.0, 0.4, 0.2]} c="#ffffff" /><Ball p={[5, 4.2, 4.0]} s={[1.6, 0.5, 0.2]} c="#ffffff" /><Ball p={[6.2, 4.0, 4.0]} s={[0.9, 0.4, 0.2]} c="#ffffff" />
-  <Ball p={[8, 6.2, 3.9]} s={[0.6, 0.6, 0.03]} c="#fff0b0" />
-  <Tree p={[-7, 0, 6.3]} s={1.0} /><Tree p={[-3.5, 0, 6.2]} s={0.8} c="#3f8f4f" /><Tree p={[8.5, 0, 6.3]} s={1.0} /><Tree p={[4.5, 0, 6.2]} s={0.8} />
+  <B p={[0, 9, 3.6]} s={[40, 24, 0.2]} c="#8fcdf2" /><B p={[0, 2.2, 3.7]} s={[40, 3.2, 0.2]} c="#b9e2f7" />
+  {/* far town and low hills: the sky stays visible behind the people */}
+  {[-14, -9.5, -5, 6, 10.5, 15].map((bx, i) => <B key={i} p={[bx, 0.9 + (i % 3) * 0.25, 4.1]} s={[1.6, 1.8 + (i % 3) * 0.5, 0.3]} c={i % 2 ? '#c9d2e6' : '#d6cfe0'} />)}
+  <Ball p={[-12, 0, 4.6]} s={[8, 1.1, 1.6]} c="#6fae6a" /><Ball p={[-1, 0, 4.4]} s={[9, 0.9, 1.6]} c="#5e9e62" /><Ball p={[12, 0, 4.6]} s={[8, 1.2, 1.6]} c="#78b872" />
+  <Ball p={[-6, 3.2, 4.0]} s={[1.4, 0.4, 0.2]} c="#ffffff" /><Ball p={[-5, 3.0, 4.0]} s={[1.0, 0.32, 0.2]} c="#ffffff" /><Ball p={[2.5, 3.6, 4.0]} s={[1.6, 0.4, 0.2]} c="#ffffff" /><Ball p={[3.7, 3.4, 4.0]} s={[0.9, 0.3, 0.2]} c="#ffffff" />
+  <Ball p={[8, 4.6, 3.9]} s={[0.6, 0.6, 0.03]} c="#fff0b0" />
+  <Tree p={[-4.2, 0, 6.2]} s={0.9} c="#3f8f4f" /><Tree p={[-7, 0, 6.3]} s={1.0} /><Tree p={[4.6, 0, 6.2]} s={0.8} /><Tree p={[8.5, 0, 6.3]} s={1.0} />
   <B p={[5.5, 0.8, 6.0]} s={[0.06, 1.6, 0.06]} c="#666" /><Sign p={[5.5, 1.7, 6.0]} w={1.2} txt="HIGHWAY" bg="#2d8a5a" fg="#ffffff" />
+  {[-3.2, 2.4].map((lx) => <group key={lx}><B p={[lx, 0.9, 6.7]} s={[0.07, 1.8, 0.07]} c="#555a60" /><B p={[lx + 0.2, 1.8, 6.7]} s={[0.5, 0.06, 0.07]} c="#555a60" /><Ball p={[lx + 0.42, 1.74, 6.7]} s={[0.1, 0.06, 0.1]} c="#fff0b0" /></group>)}
 </group>);
 
 /** the park at evening: grass, trees, a bench, a lamp, a warm sky */
@@ -191,9 +194,20 @@ export const Park: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}
   <Lamp p={[-2.6, 0, 6.2]} h={2.0} />
 </group>);
 
-/** a bike (side view, seat at the origin, front wheel to +x) for Anil to hold */
-export const Bike: React.FC<{p: V3}> = ({p}) => (<group position={p}>
-  {[-0.45, 0.45].map((wx) => <group key={wx}><mesh geometry={tor} material={tm('#1c1c20')} position={[wx, 0.26, 0]} scale={[0.26, 0.26, 0.9]} /><mesh geometry={cyl} material={tm('#c9ccd2')} position={[wx, 0.26, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[0.05, 0.05, 0.05]} /></group>)}
-  <B p={[0, 0.42, 0]} s={[0.95, 0.05, 0.05]} c="#d8392b" /><B p={[-0.2, 0.48, 0]} s={[0.05, 0.4, 0.05]} c="#d8392b" /><B p={[0.28, 0.5, 0]} s={[0.04, 0.5, 0.05]} c="#d8392b" />
-  <B p={[0.0, 0.7, 0]} s={[0.22, 0.06, 0.12]} c="#222" /><B p={[0.3, 0.8, 0]} s={[0.05, 0.05, 0.5]} c="#333" /><B p={[0.2, 0.6, 0]} s={[0.1, 0.12, 0.1]} c="#f4d04a" />
+/** a motorbike (side view). It faces -x in the world (turned half a turn): the handlebar is at the origin offset so the hand grip is at (hx, 0.8, hz) when p = [hx + 0.45, 0, hz - 0.25] */
+const Rot: React.FC<{p: V3; s: V3; r: number; c: string}> = ({p, s, r, c}) => <mesh geometry={bx} material={tm(c)} position={p} rotation={[0, 0, r]} scale={s} />;
+const Wheel: React.FC<{x: number}> = ({x}) => (<group position={[x, 0.27, 0]}>
+  <mesh geometry={cyl} material={tm('#1c1c20')} rotation={[Math.PI / 2, 0, 0]} scale={[0.27, 0.11, 0.27]} />
+  <mesh geometry={cyl} material={tm('#c9ccd2')} rotation={[Math.PI / 2, 0, 0]} scale={[0.17, 0.125, 0.17]} />
+  <mesh geometry={cyl} material={tm('#2b2f36')} rotation={[Math.PI / 2, 0, 0]} scale={[0.08, 0.135, 0.08]} />
+</group>);
+export const Bike: React.FC<{p: V3}> = ({p}) => (<group position={p} rotation={[0, Math.PI, 0]}>
+  <Wheel x={0.62} /><Wheel x={-0.55} />
+  <Rot p={[0.54, 0.55, 0]} s={[0.06, 0.62, 0.07]} r={0.29} c="#9aa0a8" />
+  <B p={[0.64, 0.5, 0]} s={[0.34, 0.04, 0.16]} c="#d8392b" />
+  <B p={[0.02, 0.42, 0]} s={[0.78, 0.22, 0.16]} c="#3a3f48" /><B p={[0.22, 0.66, 0]} s={[0.44, 0.2, 0.22]} c="#d8392b" />
+  <B p={[-0.28, 0.62, 0]} s={[0.62, 0.09, 0.22]} c="#1f1f24" /><B p={[-0.62, 0.62, 0]} s={[0.1, 0.1, 0.16]} c="#d8392b" />
+  <B p={[-0.42, 0.26, 0.1]} s={[0.55, 0.07, 0.07]} c="#9aa0a8" />
+  <B p={[0.45, 0.82, 0]} s={[0.06, 0.05, 0.56]} c="#222" /><B p={[0.45, 0.82, -0.28]} s={[0.1, 0.06, 0.12]} c="#111" /><B p={[0.45, 0.82, 0.28]} s={[0.1, 0.06, 0.12]} c="#111" />
+  <Ball p={[0.6, 0.78, 0]} s={[0.09, 0.09, 0.09]} c="#fff0a0" />
 </group>);

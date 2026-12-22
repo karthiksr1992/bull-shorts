@@ -20,7 +20,7 @@ jobs:
         run: |
           npm install
           mkdir -p ../st
-          for t in 9 17.5 24 38 40 42 62.5 64.5 66.5 69; do f=$(python3 -c "print(int($t*30))"); npx remotion still src/index.ts Preview ../st/f_$t.png --frame=$f --gl=swangle --timeout=240000 || true; done
+          for t in 7.5 9.2 10.6 31.5 32.3 62.5 63.2 63.9 64.4 65.0 66.8 69.5; do f=$(python3 -c "print(int($t*30))"); npx remotion still src/index.ts Preview ../st/f_$t.png --frame=$f --props='{"exp":"ao=0+nolens"}' --gl=swangle --timeout=240000 || true; done
       - run: |
           cd st && git init -q -b stills9-out && git config user.name bot && git config user.email bot@users.noreply.github.com && git add . && git commit -qm stills && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" stills9-out
   sample:
@@ -34,7 +34,7 @@ jobs:
       - working-directory: studio
         run: |
           npm install
-          npx remotion render src/index.ts Preview s.mp4 --frames=0-2 --muted --crf=22 --gl=swangle --timeout=240000
+          npx remotion render src/index.ts Preview s.mp4 --frames=0-2 --muted --crf=22 --props='{"exp":"ao=0+nolens"}' --gl=swangle --timeout=240000
       - run: npm i --prefix /tmp/ff ffmpeg-static && echo "FF=$(node -p "require('/tmp/ff/node_modules/ffmpeg-static')")" >> $GITHUB_ENV
       - run: |
           mkdir out

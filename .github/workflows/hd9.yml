@@ -26,7 +26,7 @@ jobs:
           TOTAL=2790
           A=$(( ${{ matrix.i }} * TOTAL / 20 ))
           B=$(( (${{ matrix.i }} + 1) * TOTAL / 20 - 1 ))
-          npx remotion render src/index.ts Video part${{ matrix.i }}.mp4 --frames=$A-$B --muted --crf=19 --gl=swangle --timeout=240000
+          npx remotion render src/index.ts Video part${{ matrix.i }}.mp4 --frames=$A-$B --muted --crf=19 --props='{"exp":"ao=0+nolens"}' --gl=swangle --timeout=240000
       - uses: actions/upload-artifact@v4
         with:
           name: part${{ matrix.i }}

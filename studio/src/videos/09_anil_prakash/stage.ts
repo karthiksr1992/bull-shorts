@@ -13,7 +13,7 @@ const place = (name: string, lf: number): PersonP[] => {
   for (const pe of r.people) {
     let dx = pe.dx;
     if (pe.path) { const a = pe.path; dx = a[a.length - 1][1]; for (let i = 1; i < a.length; i++) if (lf <= a[i][0]) { const [f0, x0] = a[i - 1], [f1, x1] = a[i]; dx = x0 + (x1 - x0) * Math.max(0, (lf - f0) / (f1 - f0)); break; } }
-    P.push({who: pe.who, p: [r.zone + dx, pe.dy ?? 0, pe.dz ?? 7.5], act: 'idle', expr: 'neutral', ...seq(lf, pe.acts as any), gaze: pe.view ? undefined : 'cam', ...(pe.view ? {view: pe.view, dir: pe.dir} : {})} as PersonP);
+    P.push({who: pe.who, p: [r.zone + dx, pe.dy ?? 0, pe.dz ?? 7.5], act: 'idle', expr: 'neutral', ...seq(lf, pe.acts as any), gaze: pe.view ? undefined : 'cam', ...(pe.view ? {view: pe.view, dir: pe.dir} : {}), ...(pe.az ? {az: pe.az} : {})} as PersonP);
   }
   return P;
 };

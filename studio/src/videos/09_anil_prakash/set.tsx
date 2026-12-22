@@ -44,7 +44,7 @@ export const SetBefore: React.FC<P> = ({f, st, cam}) => {
     const p = hand(st, who, f, cam); if (!p) continue;
     props.push(kind === 'phone' ? <Phone key={who + kind} p={p} /> : kind === 'keys' ? <Keys key={who + kind} p={p} /> : kind === 'env' ? <Env key={who + kind} p={p} /> : <Papers key={who + kind} p={p} c={kind === 'bill' ? '#f3d0c8' : undefined} />);
   }
-  if (nm === 'bike') { const p = hand(st, 'friend', f, cam); if (p) props.push(<Bike key="bike" p={[p[0] - 0.3, p[1] - 0.8, p[2] - 0.05]} />); }
+  if (nm === 'bike') { const p = hand(st, 'friend', f, cam); if (p) props.push(<Bike key="bike" p={[p[0] + 0.45, 0, p[2] - 0.25]} />); }
   return (<group>
     <Ground />
     <RentFlat x={PZ9.rent} /><OwnHome x={PZ9.home} /><Office x={PZ9.office} /><Bank x={PZ9.bank} /><City x={PZ9.city} /><Park x={PZ9.park} /><Road x={PZ9.road} /><LuxFlat x={PZ9.lux} />
