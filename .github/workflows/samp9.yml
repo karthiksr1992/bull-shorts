@@ -20,7 +20,7 @@ jobs:
         run: |
           npm install
           mkdir -p ../st
-          for t in 4.5 7.5 9 13.5 17.5 24 28.8 30.6 31.5 32.6 33.5 38 40 49.5 51.5 62.5 64.5 66.5 69 73; do f=$(python3 -c "print(int($t*30))"); npx remotion still src/index.ts Preview ../st/f_$t.png --frame=$f --gl=swangle --timeout=240000 || true; done
+          for t in 9 17.5 24 38 40 42 62.5 64.5 66.5 69; do f=$(python3 -c "print(int($t*30))"); npx remotion still src/index.ts Preview ../st/f_$t.png --frame=$f --gl=swangle --timeout=240000 || true; done
       - run: |
           cd st && git init -q -b stills9-out && git config user.name bot && git config user.email bot@users.noreply.github.com && git add . && git commit -qm stills && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" stills9-out
   sample:
