@@ -143,9 +143,9 @@ function reachS(p: Pose, fx: number, fy: number, bend: 1 | -1 = -1): Arm {
   const [a, b] = ik(wx * ca - wy * sa, wx * sa + wy * ca, 0.02, SK.SY * p.tsy + p.sh, SK.UA, SK.FA, bend); return [a, b, 0];
 }
 /** the walk cycle: stance foot travels back at exactly 2*A*F/B per second (character units), so a path of that speed has no foot slide */
-export const WALK_S = {F: 1.5, B: 0.62, A: 0.16};
+export const WALK_S = {F: 1.9, B: 0.62, A: 0.12};
 const walkSide = (c: Ctx): Pose => {
-  const p = idle(c), {F, B, A} = WALK_S, H0 = 0.29, lift = 0.075, ph = F * c.t + c.s * 0.37;
+  const p = idle(c), {F, B, A} = WALK_S, H0 = 0.33, lift = 0.07, ph = F * c.t + c.s * 0.37;
   const fr = (x: number) => x - Math.floor(x), uA = fr(ph), uB = fr(ph + 0.5);
   const bob = (u: number) => (u < B ? Math.sin(Math.PI * u / B) : 0);
   const Hh = H0 + 0.02 * Math.max(bob(uA), bob(uB));
@@ -159,7 +159,7 @@ const walkSide = (c: Ctx): Pose => {
   return p;
 };
 const shakeSide = (c: Ctx): Pose => { const p = idle(c), e = backOut(c.lf / 8), w = 0.03 * Math.sin(c.f * 0.55); p.lean = 0.03 * e; p.look = 0.5; p.hd = 0.03;
-  p.aR = blendArm(p.aR, reachS(p, 0.37, 0.24 + w), e); p.hR = 'open'; return p; };
+  p.aR = blendArm(p.aR, reachS(p, 0.37, 0.62 + w), e); p.hR = 'open'; return p; };
 const hugSide = (c: Ctx, kid: boolean): Pose => {
   const p = idle(c), e = sm(c.lf / 16), e2 = backOut(c.lf / 12);
   if (!kid) {   // Anil: drops into a squat, arm over the child's back
