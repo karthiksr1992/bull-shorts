@@ -18,7 +18,7 @@ export const SHOTS: Record<string, Row> = {
   life: {zone: PZ2.city, people: [{"who": "friend", "dx": -3.0, "acts": [[0, "idle", "smug"], [14, "present", "smug"]]}], sub: ["friend"], size: "WS"},
   bigger: {zone: PZ2.lux, people: [{"who": "friend", "dx": 0.0, "acts": [[0, "idle", "happy"], [10, "present", "happy"]]}], sub: ["friend"], size: "WS"},
   phone: {zone: PZ2.city, people: [{"who": "friend", "dx": -3.0, "acts": [[0, "idle", "happy"], [8, "hold", "happy"]]}], sub: ["friend"], size: "WS"},
-  bike: {zone: PZ2.road, people: [{"who": "friend", "dx": -0.2, "acts": [[0, "idle", "happy"], [8, "hold", "happy"]]}], sub: ["pos:200.7,0.62,7.0,1.0"], size: "FS"},
+  bike: {zone: PZ2.road, people: [{"who": "friend", "dx": -0.2, "acts": [[0, "idle", "happy"], [8, "hold", "happy"]]}], sub: ["pos:200.6,0.62,7.0,1.1"], size: "FS"},
   rising: {zone: PZ2.rent, people: [{"who": "friend", "dx": -0.2, "acts": [[0, "idle", "worried"], [10, "hold", "worried"]]}], sub: ["friend"], size: "WS"},
   differ: {zone: PZ2.bank, people: [{"who": "arjun", "dx": 0.0, "acts": [[0, "idle", "neutral"], [14, "present", "neutral"], [30, "proud", "happy"]]}], sub: ["arjun"], size: "EWS"},
   pay1: {zone: PZ2.bank, people: [{"who": "arjun", "dx": 7.0, "acts": [[0, "idle", "neutral"], [10, "hold", "neutral"]], "dz": 8.2}, {"who": "man", "dx": 6.4, "acts": [[0, "idle", "neutral"], [10, "tellL", "neutral"]], "dz": 6.1}], sub: ["arjun", "man"], size: "EWS"},
