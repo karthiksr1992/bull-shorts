@@ -8,7 +8,7 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'hammerB' | 'reach' | 'grab' | 'cry' | 'toss' | 'catch' | 'pocket' | 'pocketL' | 'give' | 'giveL' | 'take' | 'takeL';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'hold' | 'drop' | 'hammer' | 'hammerB' | 'reach' | 'grab' | 'cry' | 'toss' | 'catch' | 'pocket' | 'pocketL' | 'give' | 'giveL' | 'take' | 'takeL' | 'hugL' | 'hugKid' | 'shakeL' | 'shakeR' | 'shoulderR' | 'tellL';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -255,6 +255,12 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   cry: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.tear = 1; p.hd = 0.06 + 0.012 * Math.sin(c.f * 0.5); p.sh = 0.012 * Math.sin(c.f * 0.5); p.aR = blendArm(p.aR, [0.9, 1.35, 0.1], e * 0.5); p.hR = 'fist'; p.aL = HIP_HAND; p.look = 0.0; return p; },
   toss: (c) => { const p = idle(c), e = backOut(c.lf / 5); p.aR = blendArm([0.95, 0.95, 0.1], [1.75, 0.55, 0.1], e); p.hR = 'open'; p.aL = HIP_HAND; p.lean = 0.05 * e; p.hd = 0.05; p.look = 0.5; return p; },
   catch: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.aR = blendArm(p.aR, [1.5, 0.5, 0.1], e); p.hR = 'open'; p.aL = HIP_HAND; p.hd = 0.05; p.look = 0.4; return p; },
+  hugL: (c) => { const p = idle(c), e = backOut(c.lf / 10); p.aL = blendArm(p.aL, armIK(0.5, 0.24, 1), e); p.hL = 'open'; p.aR = blendArm(p.aR, armIK(0.14, 0.12, 1), e); p.lean = 0.04 * e; p.tilt = -0.05 * e; p.look = 0.6; p.hd = 0.06; return p; },
+  hugKid: (c) => { const p = idle(c), e = backOut(c.lf / 10); p.aR = blendArm(p.aR, armIK(0.42, 0.1, 1), e); p.hR = 'open'; p.lean = -0.05 * e; p.look = -0.6; p.hd = -0.05; return p; },
+  shakeL: (c) => { const p = idle(c), e = backOut(c.lf / 8), w = 0.025 * Math.sin(c.f * 0.5); p.aL = blendArm(p.aL, armIK(0.46, 0.2 + w, 1), e); p.hL = 'open'; p.look = 0.5; p.hd = 0.04; p.tsy = 1.01; return p; },
+  shakeR: (c) => { const p = idle(c), e = backOut(c.lf / 8), w = 0.025 * Math.sin(c.f * 0.5); p.aR = blendArm(p.aR, armIK(0.46, 0.2 + w, 1), e); p.hR = 'open'; p.look = -0.5; p.hd = 0.04; p.tsy = 1.01; return p; },
+  shoulderR: (c) => { const p = idle(c), e = backOut(c.lf / 10); p.aR = blendArm(p.aR, armIK(0.5, 0.3, 1), e); p.hR = 'open'; p.lean = 0.03 * e; p.look = -0.5; p.hd = 0.05; return p; },
+  tellL: (c) => { const p = idle(c), e = backOut(c.lf / 9), w = Math.sin(c.f * 0.22 + c.s); p.aL = blendArm(p.aL, [0.8 + 0.12 * w, 0.9, 0.1], e); p.hL = 'open'; p.aR = HIP_HAND; p.hd = 0.05 * w; p.look = 0.3; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
