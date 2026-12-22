@@ -1,7 +1,7 @@
 // Modern city-life places for the Anil/Prakash Short. Original low-poly art. Characters are about 1.3 m tall, so furniture is built to that scale.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
-import {B} from '../../engine/kits/garage/scenes';
+
 
 type V3 = [number, number, number];
 const cyl = new THREE.CylinderGeometry(1, 1, 1, 20), sph = new THREE.SphereGeometry(1, 14, 10), cone = new THREE.ConeGeometry(1, 1, 8), tor = new THREE.TorusGeometry(1, 0.1, 8, 24);
@@ -11,7 +11,10 @@ const glow = new Map<string, THREE.MeshBasicMaterial>();
 const gm = (c: string) => { let x = glow.get(c); if (!x) { x = new THREE.MeshBasicMaterial({color: c}); glow.set(c, x); } return x; };
 export const PZ9 = {rent: -40, home: 0, office: 40, bank: 80, city: 120, park: 160, road: 200, lux: 240};
 
-const Cy: React.FC<{p: V3; r: number; h: number; c: string}> = ({p, r, h, c}) => <mesh geometry={cyl} material={tm(c)} position={[p[0], p[1] + h / 2, p[2]]} scale={[r, h, r]} castShadow />;
+const bx = new THREE.BoxGeometry(1, 1, 1);
+/** box without castShadow: the big walls and ceilings cast sweeping shadows that blinked on other places */
+const B: React.FC<{p: V3; s: V3; c: string}> = ({p, s, c}) => <mesh geometry={bx} material={tm(c)} position={p} scale={s} receiveShadow />;
+const Cy: React.FC<{p: V3; r: number; h: number; c: string}> = ({p, r, h, c}) => <mesh geometry={cyl} material={tm(c)} position={[p[0], p[1] + h / 2, p[2]]} scale={[r, h, r]} />;
 const Ball: React.FC<{p: V3; s: V3; c: string}> = ({p, s, c}) => <mesh geometry={sph} material={tm(c)} position={p} scale={s} />;
 /** a wall sign with text, drawn once on a canvas */
 const signCache = new Map<string, THREE.MeshBasicMaterial>();
@@ -141,7 +144,7 @@ export const Bank: React.FC<{x: number}> = ({x}) => (<group position={[x, 0, 0]}
   {/* lobby */}
   <B p={[0, 0.25, 6.2]} s={[3.2, 0.12, 0.7]} c="#6a4a30" /><B p={[-1.4, 0.12, 6.2]} s={[0.1, 0.25, 0.6]} c="#2a2a2a" /><B p={[1.4, 0.12, 6.2]} s={[0.1, 0.25, 0.6]} c="#2a2a2a" />
   <B p={[0, 0.5, 5.9]} s={[3.2, 0.5, 0.1]} c="#6a4a30" /><Plant p={[3.6, 0, 6.2]} s={1.4} />
-  <B p={[0, 0.02, 7.7]} s={[3.0, 0.03, 1.8]} c="#2d6f9e" />
+  <B p={[0, 0.06, 7.7]} s={[3.0, 0.03, 1.8]} c="#2d6f9e" />
   {/* CASH counter + ATM, right */}
   <Sign p={[7.5, 3.0, 5.68]} w={2.4} txt="CASH" bg="#c0392b" fg="#ffffff" />
   <B p={[7.5, 0.35, 6.9]} s={[3.6, 0.7, 0.8]} c="#7a5a3a" /><B p={[7.5, 0.73, 6.9]} s={[3.7, 0.06, 0.9]} c="#a98558" />
